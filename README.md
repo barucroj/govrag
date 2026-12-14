@@ -41,7 +41,6 @@ When the input is unsafe, evidence is missing, or the answer has no citation, Go
 
 ![Sequence diagram: refusal paths](docs/diagrams/sequence-2.png)
 
-Editable source: [sequence.drawio](docs/diagrams/sequence.drawio).
 
 ## Stack
 
@@ -85,7 +84,7 @@ ollama pull embeddinggemma-2
 
 ## Author
 
-Built by **baruc** as a portfolio project toward remote AI engineering roles.
+Built by **barucroj**.
 
 ## License
 
