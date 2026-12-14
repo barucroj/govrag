@@ -29,7 +29,7 @@ Enterprises want LLM apps they can **trust and audit**, not just demos. GovRAG s
 
 ![GovRAG architecture overview](docs/diagrams/architecture.png)
 
-Full write-up: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Editable source: [architecture.drawio](docs/diagrams/architecture.drawio).
+Full write-up: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). 
 
 ### Request flow
 
