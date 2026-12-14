@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+*.env
+
+# Local models and generated indexes
+models/
+data/index/
+
+# draw.io backups (the .drawio sources and .png renders ARE committed)
+*.drawio.bak
+.$*.drawio.bkp
+*.drawio
+
+# Not committed: architecture diagram source (the PNG render is committed)
+docs/diagrams/architecture.drawio
