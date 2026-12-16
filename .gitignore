@@ -13,10 +13,10 @@ __pycache__/
 models/
 data/index/
 
-# draw.io backups (the .drawio sources and .png renders ARE committed)
+# draw.io backups 
 *.drawio.bak
 .$*.drawio.bkp
 *.drawio
 
-# Not committed: architecture diagram source (the PNG render is committed)
-docs/diagrams/architecture.drawio
+# docs
+docs/diagrams/timeline.png
