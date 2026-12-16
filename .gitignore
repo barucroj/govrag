@@ -9,14 +9,24 @@ __pycache__/
 .env
 *.env
 
-# Local models and generated indexes
+# Local models, downloaded sources and generated data
 models/
+data/raw/regulation/
+# Company documents stay local; only the README template is tracked
+data/raw/company/*
+!data/raw/company/README.md
+data/processed/
 data/index/
+
+# Scratch space
+temp/
 
 # draw.io backups 
 *.drawio.bak
 .$*.drawio.bkp
 *.drawio
 
-# docs
+# docs data and diagrams
 docs/diagrams/timeline.png
+docs/REPO_STRUCTURE.md 
+data/SOURCES.md
