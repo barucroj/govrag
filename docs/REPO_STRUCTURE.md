@@ -25,7 +25,7 @@ GovRAG/
 │   ├── questions.jsonl         # the evaluation questions (tracked)
 │   ├── index.html              # list of daily runs (generated, not tracked)
 │   ├── 2026-12-19/             # daily run (generated, not tracked)
-│   └── 2026-12-19-fase1/       # curated run, named <date>-faseN (tracked)
+│   └── 2026-12-19-fase1/       # evaluation run (generated, not tracked)
 ├── src/govrag/
 │   ├── ingest/                 # extract, clean, chunk
 │   ├── retrieval/              # embed, search
@@ -53,7 +53,7 @@ GovRAG/
 
 Each run of `tests/retrieval/test_retrieval_eval.py` writes `evals/<YYYY-MM-DD>/` (HTML page, `results.json` and one Markdown file per question) and rebuilds `evals/index.html`. Running again on the same day replaces that day's folder.
 
-Daily runs are not versioned. To keep a run in git, rename its folder to `<date>-faseN` (for example `2026-12-19-fase1`). The `.gitignore` rule versions only folders with that name.
+Evaluation runs are not published. Every folder under `evals/` except `questions.jsonl` is ignored by `.gitignore`. Runs stay on the local machine.
 
 ## Ignored by git
 
