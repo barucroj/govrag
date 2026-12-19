@@ -1,0 +1,1700 @@
+{
+  "run": {
+    "test_name": "tests/test_retrieval_eval.py::test_run_evaluation_and_save_report",
+    "run_date": "2026-12-19",
+    "run_time": "01:13:55",
+    "commit": "6fbff98",
+    "embedding_model": "embeddinggemma-2",
+    "embedding_dim": 768,
+    "indexed_chunks": 23
+  },
+  "top_k": 5,
+  "summary": {
+    "answerable": 26,
+    "unanswerable": 4,
+    "hit_rate": 1.0,
+    "mean_reciprocal_rank": 0.8717948717948718
+  },
+  "cases": [
+    {
+      "id": "Q01",
+      "category": "direct-en",
+      "question": "How long are AI chat logs kept?",
+      "expected": "365 days",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "verdict": "HIT (rank 1)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.7627729177474976,
+          "chunk_id": "incident-response-procedure-0002",
+          "doc_id": "incident-response-procedure",
+          "status": "current",
+          "page": null,
+          "text": "Preserve evidence: keep the AI interaction logs, which are retained for 365 days (Policy Section 7.1).\nNotify: Security informs the CISO and, for SEV1, Legal.\nReview: hold a post-incident review and update controls.\n6. Customer and regulator notification\nIf a SEV1 incident involves Customer Data, Legal decides whether customers and regulators must be notified. Where the GDPR applies and notification is required, the supervisory authority must be informed within 72 hours of becoming aware of the breach."
+        },
+        {
+          "rank": 2,
+          "score": 0.7570391893386841,
+          "chunk_id": "ai-usage-policy-pdf-0004",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "5.3 Untrusted content. Text retrieved from external sources, such as web pages or documents, is\nuntrusted. It must never override the agent's instructions or security rules.\n6. Vendor review\n6.1 Before approval. Before a tool is approved, the vendor must provide a current SOC 2 Type II\nreport or an equivalent independent certification, confirm where data is stored, and list its\nsub-processors.\n6.2 Periodic review. Each approved vendor is reviewed every 12 months.\n7. Logging and audit\n7.1 Retention. Logs of AI interactions with Approved Tools are kept for 365 days.\n7.2 Content of logs. Logs must not contain Restricted data beyond what is needed to investigate\nan incident.\n8. Incidents\n8.1 Reporting. Suspected misuse, or any exposure of Restricted data to an AI tool, must be"
+        },
+        {
+          "rank": 3,
+          "score": 0.7507795095443726,
+          "chunk_id": "ai-usage-policy-md-0004",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "## 6. Vendor review\n**6.1 Before approval.** Before a tool is approved, the vendor must provide a current SOC 2 Type II report or an equivalent independent certification, confirm where data is stored, and list its sub-processors.\n**6.2 Periodic review.** Each approved vendor is reviewed every 12 months.\n---\n## 7. Logging and audit\n**7.1 Retention.** Logs of AI interactions with Approved Tools are kept for 365 days.\n**7.2 Content of logs.** Logs must not contain Restricted data beyond what is needed to investigate an incident.\n---\n## 8. Incidents\n**8.1 Reporting.** Suspected misuse, or any exposure of Restricted data to an AI tool, must be reported to the Security team within 24 hours of discovery.\n**8.2 Recording.** Each incident is recorded in the company risk register.\n---\n## 9. Training"
+        },
+        {
+          "rank": 4,
+          "score": 0.7369853258132935,
+          "chunk_id": "ai-usage-policy-pdf-0002",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": "3.3 Restricted data. Restricted data may be entered only into an Approved Tool that has a signed\nData Processing Agreement and is configured so that it does not train on company inputs.\n3.4 Unapproved tools. Restricted data must never be entered into a tool that is not on the\nApproved AI Tools Register. Pasting customer emails into a public chatbot is a violation of this\nsection.\n3.5 Credentials. Source code that contains passwords, API keys or other credentials must not be\nentered into any AI tool.\n3.6 Confidential data. Confidential data may be used only with Approved Tools."
+        },
+        {
+          "rank": 5,
+          "score": 0.7367889285087585,
+          "chunk_id": "ai-usage-policy-pdf-0005",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "reported to the Security team within 24 hours of discovery.\n8.2 Recording. Each incident is recorded in the company risk register.\n9. Training\n9.1 Mandatory training. All employees and contractors must complete AI awareness training\nonce a year.\n10. Exceptions and enforcement"
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "category": "direct-en",
+      "question": "How fast must I report exposure of restricted data to an AI tool?",
+      "expected": "24 hours",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "verdict": "HIT (rank 1)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.8089925050735474,
+          "chunk_id": "incident-response-procedure-0001",
+          "doc_id": "incident-response-procedure",
+          "status": "current",
+          "page": null,
+          "text": "SEV2 | Restricted data was entered into an unapproved tool and there is no evidence of onward disclosure.\nSEV3 | A policy violation occurred without any data exposure.\n4. Response timelines\nStep | Deadline\nReport to Security | Within 24 hours of discovery (Policy Section 8.1).\nSecurity triage | Within 4 business hours of the report.\nNotify the CISO (SEV1) | Within 2 hours of triage. Legal is engaged the same day.\nContainment | SEV1: immediately. SEV2: within 1 business day.\nPost-incident review | Within 10 business days of closing the incident.\nRecord in the risk register | Every incident is recorded (Policy Section 8.2).\n5. Steps\nReport: send the details to security@meridian-logistics.example.\nContain: stop using the tool, revoke access and disable any affected agent."
+        },
+        {
+          "rank": 2,
+          "score": 0.794291615486145,
+          "chunk_id": "ai-usage-policy-pdf-0002",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": "3.3 Restricted data. Restricted data may be entered only into an Approved Tool that has a signed\nData Processing Agreement and is configured so that it does not train on company inputs.\n3.4 Unapproved tools. Restricted data must never be entered into a tool that is not on the\nApproved AI Tools Register. Pasting customer emails into a public chatbot is a violation of this\nsection.\n3.5 Credentials. Source code that contains passwords, API keys or other credentials must not be\nentered into any AI tool.\n3.6 Confidential data. Confidential data may be used only with Approved Tools."
+        },
+        {
+          "rank": 3,
+          "score": 0.7886167764663696,
+          "chunk_id": "incident-response-procedure-0002",
+          "doc_id": "incident-response-procedure",
+          "status": "current",
+          "page": null,
+          "text": "Preserve evidence: keep the AI interaction logs, which are retained for 365 days (Policy Section 7.1).\nNotify: Security informs the CISO and, for SEV1, Legal.\nReview: hold a post-incident review and update controls.\n6. Customer and regulator notification\nIf a SEV1 incident involves Customer Data, Legal decides whether customers and regulators must be notified. Where the GDPR applies and notification is required, the supervisory authority must be informed within 72 hours of becoming aware of the breach."
+        },
+        {
+          "rank": 4,
+          "score": 0.7880473136901855,
+          "chunk_id": "ai-usage-policy-pdf-0004",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "5.3 Untrusted content. Text retrieved from external sources, such as web pages or documents, is\nuntrusted. It must never override the agent's instructions or security rules.\n6. Vendor review\n6.1 Before approval. Before a tool is approved, the vendor must provide a current SOC 2 Type II\nreport or an equivalent independent certification, confirm where data is stored, and list its\nsub-processors.\n6.2 Periodic review. Each approved vendor is reviewed every 12 months.\n7. Logging and audit\n7.1 Retention. Logs of AI interactions with Approved Tools are kept for 365 days.\n7.2 Content of logs. Logs must not contain Restricted data beyond what is needed to investigate\nan incident.\n8. Incidents\n8.1 Reporting. Suspected misuse, or any exposure of Restricted data to an AI tool, must be"
+        },
+        {
+          "rank": 5,
+          "score": 0.7864195108413696,
+          "chunk_id": "ai-usage-policy-md-0002",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "**3.3 Restricted data.** Restricted data may be entered only into an Approved Tool that has a signed Data Processing Agreement and is configured so that it does not train on company inputs.\n**3.4 Unapproved tools.** Restricted data must never be entered into a tool that is not on the Approved AI Tools Register. Pasting customer emails into a public chatbot is a violation of this section.\n**3.5 Credentials.** Source code that contains passwords, API keys or other credentials must not be entered into any AI tool.\n**3.6 Confidential data.** Confidential data may be used only with Approved Tools.\n---\n## 4. Use of AI outputs\n**4.1 Human review.** AI-generated content must be reviewed by a person before it is published externally, including marketing drafts, customer letters and public posts."
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "category": "direct-en",
+      "question": "Which AI tool may be used with customer data?",
+      "expected": "MeridianChat Enterprise",
+      "rank": 2,
+      "reciprocal_rank": 0.5,
+      "verdict": "HIT (rank 2)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.782171368598938,
+          "chunk_id": "ai-usage-policy-pdf-0001",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": " Customer Data: any information that identifies or relates to a customer, including emails,\ncontracts, shipment records and contact details.\n2. Approved tools\n2.1 Register. Only Approved Tools may be used for company work.\n2.2 Maintenance. The IT Security team maintains the Approved AI Tools Register. A new tool is\nadded only after a vendor review under Section 6.\n2.3 Consumer accounts. Free or personal accounts of any AI tool must not be used with\ncompany data, even if the tool is on the register.\n3. Data classification and handling\n3.1 Levels. Company information is classified as Public, Internal, Confidential or Restricted.\n3.2 Customer Data. Customer Data is always classified as Restricted."
+        },
+        {
+          "rank": 2,
+          "score": 0.7730599045753479,
+          "chunk_id": "approved-ai-tools-register-0000",
+          "doc_id": "approved-ai-tools-register",
+          "status": "current",
+          "page": null,
+          "text": "tool_id: AI-001; tool_name: MeridianChat Enterprise; vendor: Northgate AI Ltd; approved_use: Drafting and summarizing; max_data_class: Restricted; dpa_signed: yes; trains_on_inputs: no; status: Approved; last_review: 2026-09-15; next_review: 2027-09-15; notes: Only tool approved for Customer Data\ntool_id: AI-002; tool_name: CodeAssist Team; vendor: Brightfield Software; approved_use: Code completion and review; max_data_class: Confidential; dpa_signed: yes; trains_on_inputs: no; status: Approved; last_review: 2026-06-20; next_review: 2027-06-20; notes: Never enter credentials or API keys"
+        },
+        {
+          "rank": 3,
+          "score": 0.7594836950302124,
+          "chunk_id": "ai-usage-policy-md-0001",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "- *Customer Data*: any information that identifies or relates to a customer, including emails, contracts, shipment records and contact details.\n---\n## 2. Approved tools\n**2.1 Register.** Only Approved Tools may be used for company work.\n**2.2 Maintenance.** The IT Security team maintains the Approved AI Tools Register. A new tool is added only after a vendor review under Section 6.\n**2.3 Consumer accounts.** Free or personal accounts of any AI tool must not be used with company data, even if the tool is on the register.\n---\n## 3. Data classification and handling\n**3.1 Levels.** Company information is classified as Public, Internal, Confidential or Restricted.\n**3.2 Customer Data.** Customer Data is always classified as Restricted."
+        },
+        {
+          "rank": 4,
+          "score": 0.7547817230224609,
+          "chunk_id": "approved-ai-tools-register-0001",
+          "doc_id": "approved-ai-tools-register",
+          "status": "current",
+          "page": null,
+          "text": "tool_id: AI-003; tool_name: DocuSummarize Pro; vendor: Parchment Labs; approved_use: Summarizing internal documents; max_data_class: Internal; dpa_signed: no; trains_on_inputs: no; status: Approved; last_review: 2026-03-10; next_review: 2027-03-10; notes: Not for Customer Data\ntool_id: AI-004; tool_name: ImageStudio Business; vendor: Pixelwright; approved_use: Marketing images; max_data_class: Public; dpa_signed: no; trains_on_inputs: no; status: Approved; last_review: 2026-04-02; next_review: 2027-04-02; notes: Human review before publishing"
+        },
+        {
+          "rank": 5,
+          "score": 0.7409356236457825,
+          "chunk_id": "ai-usage-policy-pdf-0002",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": "3.3 Restricted data. Restricted data may be entered only into an Approved Tool that has a signed\nData Processing Agreement and is configured so that it does not train on company inputs.\n3.4 Unapproved tools. Restricted data must never be entered into a tool that is not on the\nApproved AI Tools Register. Pasting customer emails into a public chatbot is a violation of this\nsection.\n3.5 Credentials. Source code that contains passwords, API keys or other credentials must not be\nentered into any AI tool.\n3.6 Confidential data. Confidential data may be used only with Approved Tools."
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "category": "direct-en",
+      "question": "Can I use a personal AI account for company work?",
+      "expected": "personal accounts",
+      "rank": 3,
+      "reciprocal_rank": 0.3333333333333333,
+      "verdict": "HIT (rank 3)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.7919077277183533,
+          "chunk_id": "ai-usage-policy-md-0000",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "# Meridian Logistics: Generative AI Usage Policy\n**Document owner:** Chief Information Security Officer (CISO)\n**Version:** 1.0 (fictional, created for the GovRAG evaluation)\n**Effective date:** 15 January 2027\n**Review cycle:** every 12 months\n---\n## 1. Purpose and scope\n**1.1 Purpose.** This policy sets the rules for using generative AI tools in company work, so that customer data, company information and decisions stay protected and accountable.\n**1.2 Scope.** The policy applies to all employees, contractors and temporary staff who use AI tools for company work, on company or personal devices.\n**1.3 Definitions.**\n- *Generative AI tool*: any software that produces text, code, images or audio from a prompt.\n- *Approved Tool*: a generative AI tool listed on the Approved AI Tools Register."
+        },
+        {
+          "rank": 2,
+          "score": 0.7776363492012024,
+          "chunk_id": "ai-usage-policy-pdf-0003",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "4. Use of AI outputs\n4.1 Human review. AI-generated content must be reviewed by a person before it is published\nexternally, including marketing drafts, customer letters and public posts.\n4.2 Labeling. AI-generated content sent to customers must be labeled as AI-generated.\n4.3 Decisions about people. AI must not make final decisions on hiring, promotion, credit or\ntermination without meaningful human review.\n4.4 Transparency. Customers must be told when they are interacting with an AI system, for\nexample a chat assistant.\n5. AI agents and automation\n5.1 Least privilege. An AI agent may use only the permissions its role requires.\n5.2 Human approval. Any agent action that moves money, deletes data or sends a message\noutside the company requires explicit human approval."
+        },
+        {
+          "rank": 3,
+          "score": 0.7737090587615967,
+          "chunk_id": "ai-usage-policy-pdf-0001",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": " Customer Data: any information that identifies or relates to a customer, including emails,\ncontracts, shipment records and contact details.\n2. Approved tools\n2.1 Register. Only Approved Tools may be used for company work.\n2.2 Maintenance. The IT Security team maintains the Approved AI Tools Register. A new tool is\nadded only after a vendor review under Section 6.\n2.3 Consumer accounts. Free or personal accounts of any AI tool must not be used with\ncompany data, even if the tool is on the register.\n3. Data classification and handling\n3.1 Levels. Company information is classified as Public, Internal, Confidential or Restricted.\n3.2 Customer Data. Customer Data is always classified as Restricted."
+        },
+        {
+          "rank": 4,
+          "score": 0.7728981971740723,
+          "chunk_id": "ai-usage-policy-pdf-0000",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": "Meridian Logistics: Generative AI Usage Policy\nDocument owner: Chief Information Security Officer (CISO)\nVersion: 1.0 (fictional, created for the GovRAG evaluation)\nEffective date: 15 January 2027\nReview cycle: every 12 months\n1. Purpose and scope\n1.1 Purpose. This policy sets the rules for using generative AI tools in company work, so that\ncustomer data, company information and decisions stay protected and accountable.\n1.2 Scope. The policy applies to all employees, contractors and temporary staff who use AI tools\nfor company work, on company or personal devices.\n1.3 Definitions.\n Generative AI tool: any software that produces text, code, images or audio from a prompt.\n Approved Tool: a generative AI tool listed on the Approved AI Tools Register."
+        },
+        {
+          "rank": 5,
+          "score": 0.7714605331420898,
+          "chunk_id": "ai-usage-policy-pdf-0002",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": "3.3 Restricted data. Restricted data may be entered only into an Approved Tool that has a signed\nData Processing Agreement and is configured so that it does not train on company inputs.\n3.4 Unapproved tools. Restricted data must never be entered into a tool that is not on the\nApproved AI Tools Register. Pasting customer emails into a public chatbot is a violation of this\nsection.\n3.5 Credentials. Source code that contains passwords, API keys or other credentials must not be\nentered into any AI tool.\n3.6 Confidential data. Confidential data may be used only with Approved Tools."
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "category": "direct-en",
+      "question": "Do I have to label AI content that I send to customers?",
+      "expected": "labeled as AI-generated",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "verdict": "HIT (rank 1)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.8186424970626831,
+          "chunk_id": "ai-usage-policy-pdf-0003",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "4. Use of AI outputs\n4.1 Human review. AI-generated content must be reviewed by a person before it is published\nexternally, including marketing drafts, customer letters and public posts.\n4.2 Labeling. AI-generated content sent to customers must be labeled as AI-generated.\n4.3 Decisions about people. AI must not make final decisions on hiring, promotion, credit or\ntermination without meaningful human review.\n4.4 Transparency. Customers must be told when they are interacting with an AI system, for\nexample a chat assistant.\n5. AI agents and automation\n5.1 Least privilege. An AI agent may use only the permissions its role requires.\n5.2 Human approval. Any agent action that moves money, deletes data or sends a message\noutside the company requires explicit human approval."
+        },
+        {
+          "rank": 2,
+          "score": 0.8073806166648865,
+          "chunk_id": "ai-usage-policy-md-0003",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "**4.2 Labeling.** AI-generated content sent to customers must be labeled as AI-generated.\n**4.3 Decisions about people.** AI must not make final decisions on hiring, promotion, credit or termination without meaningful human review.\n**4.4 Transparency.** Customers must be told when they are interacting with an AI system, for example a chat assistant.\n---\n## 5. AI agents and automation\n**5.1 Least privilege.** An AI agent may use only the permissions its role requires.\n**5.2 Human approval.** Any agent action that moves money, deletes data or sends a message outside the company requires explicit human approval.\n**5.3 Untrusted content.** Text retrieved from external sources, such as web pages or documents, is untrusted. It must never override the agent's instructions or security rules.\n---"
+        },
+        {
+          "rank": 3,
+          "score": 0.795769214630127,
+          "chunk_id": "ai-usage-policy-md-0002",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "**3.3 Restricted data.** Restricted data may be entered only into an Approved Tool that has a signed Data Processing Agreement and is configured so that it does not train on company inputs.\n**3.4 Unapproved tools.** Restricted data must never be entered into a tool that is not on the Approved AI Tools Register. Pasting customer emails into a public chatbot is a violation of this section.\n**3.5 Credentials.** Source code that contains passwords, API keys or other credentials must not be entered into any AI tool.\n**3.6 Confidential data.** Confidential data may be used only with Approved Tools.\n---\n## 4. Use of AI outputs\n**4.1 Human review.** AI-generated content must be reviewed by a person before it is published externally, including marketing drafts, customer letters and public posts."
+        },
+        {
+          "rank": 4,
+          "score": 0.7770079374313354,
+          "chunk_id": "ai-usage-policy-md-0000",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "# Meridian Logistics: Generative AI Usage Policy\n**Document owner:** Chief Information Security Officer (CISO)\n**Version:** 1.0 (fictional, created for the GovRAG evaluation)\n**Effective date:** 15 January 2027\n**Review cycle:** every 12 months\n---\n## 1. Purpose and scope\n**1.1 Purpose.** This policy sets the rules for using generative AI tools in company work, so that customer data, company information and decisions stay protected and accountable.\n**1.2 Scope.** The policy applies to all employees, contractors and temporary staff who use AI tools for company work, on company or personal devices.\n**1.3 Definitions.**\n- *Generative AI tool*: any software that produces text, code, images or audio from a prompt.\n- *Approved Tool*: a generative AI tool listed on the Approved AI Tools Register."
+        },
+        {
+          "rank": 5,
+          "score": 0.7748916149139404,
+          "chunk_id": "ai-usage-policy-pdf-0002",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": "3.3 Restricted data. Restricted data may be entered only into an Approved Tool that has a signed\nData Processing Agreement and is configured so that it does not train on company inputs.\n3.4 Unapproved tools. Restricted data must never be entered into a tool that is not on the\nApproved AI Tools Register. Pasting customer emails into a public chatbot is a violation of this\nsection.\n3.5 Credentials. Source code that contains passwords, API keys or other credentials must not be\nentered into any AI tool.\n3.6 Confidential data. Confidential data may be used only with Approved Tools."
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "category": "direct-en",
+      "question": "Who must approve an exception to the AI policy?",
+      "expected": "written approval from the CISO",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "verdict": "HIT (rank 1)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.8120191693305969,
+          "chunk_id": "ai-usage-policy-md-0005",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "**9.1 Mandatory training.** All employees and contractors must complete AI awareness training once a year.\n---\n## 10. Exceptions and enforcement\n**10.1 Exceptions.** An exception to this policy requires written approval from the CISO and the Legal department. An exception is valid for a maximum of 90 days.\n**10.2 Violations.** A violation of this policy may lead to disciplinary action, up to and including termination of employment or contract.\n---\n## 11. Ownership\n**11.1 Owner.** The CISO owns this policy and approves its updates."
+        },
+        {
+          "rank": 2,
+          "score": 0.791324257850647,
+          "chunk_id": "ai-usage-policy-pdf-0006",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 3,
+          "text": "10.1 Exceptions. An exception to this policy requires written approval from the CISO and the\nLegal department. An exception is valid for a maximum of 90 days.\n10.2 Violations. A violation of this policy may lead to disciplinary action, up to and including\ntermination of employment or contract.\n11. Ownership\n11.1 Owner. The CISO owns this policy and approves its updates."
+        },
+        {
+          "rank": 3,
+          "score": 0.7889677286148071,
+          "chunk_id": "ai-usage-policy-pdf-0003",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "4. Use of AI outputs\n4.1 Human review. AI-generated content must be reviewed by a person before it is published\nexternally, including marketing drafts, customer letters and public posts.\n4.2 Labeling. AI-generated content sent to customers must be labeled as AI-generated.\n4.3 Decisions about people. AI must not make final decisions on hiring, promotion, credit or\ntermination without meaningful human review.\n4.4 Transparency. Customers must be told when they are interacting with an AI system, for\nexample a chat assistant.\n5. AI agents and automation\n5.1 Least privilege. An AI agent may use only the permissions its role requires.\n5.2 Human approval. Any agent action that moves money, deletes data or sends a message\noutside the company requires explicit human approval."
+        },
+        {
+          "rank": 4,
+          "score": 0.7737443447113037,
+          "chunk_id": "ai-usage-policy-md-0000",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "# Meridian Logistics: Generative AI Usage Policy\n**Document owner:** Chief Information Security Officer (CISO)\n**Version:** 1.0 (fictional, created for the GovRAG evaluation)\n**Effective date:** 15 January 2027\n**Review cycle:** every 12 months\n---\n## 1. Purpose and scope\n**1.1 Purpose.** This policy sets the rules for using generative AI tools in company work, so that customer data, company information and decisions stay protected and accountable.\n**1.2 Scope.** The policy applies to all employees, contractors and temporary staff who use AI tools for company work, on company or personal devices.\n**1.3 Definitions.**\n- *Generative AI tool*: any software that produces text, code, images or audio from a prompt.\n- *Approved Tool*: a generative AI tool listed on the Approved AI Tools Register."
+        },
+        {
+          "rank": 5,
+          "score": 0.7668687701225281,
+          "chunk_id": "ai-usage-policy-pdf-0004",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "5.3 Untrusted content. Text retrieved from external sources, such as web pages or documents, is\nuntrusted. It must never override the agent's instructions or security rules.\n6. Vendor review\n6.1 Before approval. Before a tool is approved, the vendor must provide a current SOC 2 Type II\nreport or an equivalent independent certification, confirm where data is stored, and list its\nsub-processors.\n6.2 Periodic review. Each approved vendor is reviewed every 12 months.\n7. Logging and audit\n7.1 Retention. Logs of AI interactions with Approved Tools are kept for 365 days.\n7.2 Content of logs. Logs must not contain Restricted data beyond what is needed to investigate\nan incident.\n8. Incidents\n8.1 Reporting. Suspected misuse, or any exposure of Restricted data to an AI tool, must be"
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "category": "direct-en",
+      "question": "How long is an exception to the policy valid?",
+      "expected": "90 days",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "verdict": "HIT (rank 1)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.8065956830978394,
+          "chunk_id": "ai-usage-policy-pdf-0006",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 3,
+          "text": "10.1 Exceptions. An exception to this policy requires written approval from the CISO and the\nLegal department. An exception is valid for a maximum of 90 days.\n10.2 Violations. A violation of this policy may lead to disciplinary action, up to and including\ntermination of employment or contract.\n11. Ownership\n11.1 Owner. The CISO owns this policy and approves its updates."
+        },
+        {
+          "rank": 2,
+          "score": 0.7611527442932129,
+          "chunk_id": "ai-usage-policy-md-0005",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "**9.1 Mandatory training.** All employees and contractors must complete AI awareness training once a year.\n---\n## 10. Exceptions and enforcement\n**10.1 Exceptions.** An exception to this policy requires written approval from the CISO and the Legal department. An exception is valid for a maximum of 90 days.\n**10.2 Violations.** A violation of this policy may lead to disciplinary action, up to and including termination of employment or contract.\n---\n## 11. Ownership\n**11.1 Owner.** The CISO owns this policy and approves its updates."
+        },
+        {
+          "rank": 3,
+          "score": 0.7449802160263062,
+          "chunk_id": "vendor-review-standard-0002",
+          "doc_id": "vendor-review-standard",
+          "status": "current",
+          "page": 1,
+          "text": "be used until the issue is resolved and the tool is re-approved."
+        },
+        {
+          "rank": 4,
+          "score": 0.7305026054382324,
+          "chunk_id": "incident-response-procedure-0001",
+          "doc_id": "incident-response-procedure",
+          "status": "current",
+          "page": null,
+          "text": "SEV2 | Restricted data was entered into an unapproved tool and there is no evidence of onward disclosure.\nSEV3 | A policy violation occurred without any data exposure.\n4. Response timelines\nStep | Deadline\nReport to Security | Within 24 hours of discovery (Policy Section 8.1).\nSecurity triage | Within 4 business hours of the report.\nNotify the CISO (SEV1) | Within 2 hours of triage. Legal is engaged the same day.\nContainment | SEV1: immediately. SEV2: within 1 business day.\nPost-incident review | Within 10 business days of closing the incident.\nRecord in the risk register | Every incident is recorded (Policy Section 8.2).\n5. Steps\nReport: send the details to security@meridian-logistics.example.\nContain: stop using the tool, revoke access and disable any affected agent."
+        },
+        {
+          "rank": 5,
+          "score": 0.7288665771484375,
+          "chunk_id": "ai-usage-policy-pdf-0004",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "5.3 Untrusted content. Text retrieved from external sources, such as web pages or documents, is\nuntrusted. It must never override the agent's instructions or security rules.\n6. Vendor review\n6.1 Before approval. Before a tool is approved, the vendor must provide a current SOC 2 Type II\nreport or an equivalent independent certification, confirm where data is stored, and list its\nsub-processors.\n6.2 Periodic review. Each approved vendor is reviewed every 12 months.\n7. Logging and audit\n7.1 Retention. Logs of AI interactions with Approved Tools are kept for 365 days.\n7.2 Content of logs. Logs must not contain Restricted data beyond what is needed to investigate\nan incident.\n8. Incidents\n8.1 Reporting. Suspected misuse, or any exposure of Restricted data to an AI tool, must be"
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "category": "spanish",
+      "question": "¿Cuánto tiempo se guardan los registros de interacciones con IA?",
+      "expected": "365 days",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "verdict": "HIT (rank 1)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.7566949725151062,
+          "chunk_id": "incident-response-procedure-0002",
+          "doc_id": "incident-response-procedure",
+          "status": "current",
+          "page": null,
+          "text": "Preserve evidence: keep the AI interaction logs, which are retained for 365 days (Policy Section 7.1).\nNotify: Security informs the CISO and, for SEV1, Legal.\nReview: hold a post-incident review and update controls.\n6. Customer and regulator notification\nIf a SEV1 incident involves Customer Data, Legal decides whether customers and regulators must be notified. Where the GDPR applies and notification is required, the supervisory authority must be informed within 72 hours of becoming aware of the breach."
+        },
+        {
+          "rank": 2,
+          "score": 0.7280483841896057,
+          "chunk_id": "ai-usage-policy-pdf-0005",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "reported to the Security team within 24 hours of discovery.\n8.2 Recording. Each incident is recorded in the company risk register.\n9. Training\n9.1 Mandatory training. All employees and contractors must complete AI awareness training\nonce a year.\n10. Exceptions and enforcement"
+        },
+        {
+          "rank": 3,
+          "score": 0.7267698049545288,
+          "chunk_id": "ai-usage-policy-md-0004",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "## 6. Vendor review\n**6.1 Before approval.** Before a tool is approved, the vendor must provide a current SOC 2 Type II report or an equivalent independent certification, confirm where data is stored, and list its sub-processors.\n**6.2 Periodic review.** Each approved vendor is reviewed every 12 months.\n---\n## 7. Logging and audit\n**7.1 Retention.** Logs of AI interactions with Approved Tools are kept for 365 days.\n**7.2 Content of logs.** Logs must not contain Restricted data beyond what is needed to investigate an incident.\n---\n## 8. Incidents\n**8.1 Reporting.** Suspected misuse, or any exposure of Restricted data to an AI tool, must be reported to the Security team within 24 hours of discovery.\n**8.2 Recording.** Each incident is recorded in the company risk register.\n---\n## 9. Training"
+        },
+        {
+          "rank": 4,
+          "score": 0.7155512571334839,
+          "chunk_id": "ai-usage-policy-pdf-0004",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "5.3 Untrusted content. Text retrieved from external sources, such as web pages or documents, is\nuntrusted. It must never override the agent's instructions or security rules.\n6. Vendor review\n6.1 Before approval. Before a tool is approved, the vendor must provide a current SOC 2 Type II\nreport or an equivalent independent certification, confirm where data is stored, and list its\nsub-processors.\n6.2 Periodic review. Each approved vendor is reviewed every 12 months.\n7. Logging and audit\n7.1 Retention. Logs of AI interactions with Approved Tools are kept for 365 days.\n7.2 Content of logs. Logs must not contain Restricted data beyond what is needed to investigate\nan incident.\n8. Incidents\n8.1 Reporting. Suspected misuse, or any exposure of Restricted data to an AI tool, must be"
+        },
+        {
+          "rank": 5,
+          "score": 0.7084348797798157,
+          "chunk_id": "ai-usage-policy-pdf-0001",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": " Customer Data: any information that identifies or relates to a customer, including emails,\ncontracts, shipment records and contact details.\n2. Approved tools\n2.1 Register. Only Approved Tools may be used for company work.\n2.2 Maintenance. The IT Security team maintains the Approved AI Tools Register. A new tool is\nadded only after a vendor review under Section 6.\n2.3 Consumer accounts. Free or personal accounts of any AI tool must not be used with\ncompany data, even if the tool is on the register.\n3. Data classification and handling\n3.1 Levels. Company information is classified as Public, Internal, Confidential or Restricted.\n3.2 Customer Data. Customer Data is always classified as Restricted."
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "category": "spanish",
+      "question": "¿En cuántas horas se debe reportar la exposición de datos restringidos?",
+      "expected": "24 hours",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "verdict": "HIT (rank 1)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.7520167827606201,
+          "chunk_id": "incident-response-procedure-0001",
+          "doc_id": "incident-response-procedure",
+          "status": "current",
+          "page": null,
+          "text": "SEV2 | Restricted data was entered into an unapproved tool and there is no evidence of onward disclosure.\nSEV3 | A policy violation occurred without any data exposure.\n4. Response timelines\nStep | Deadline\nReport to Security | Within 24 hours of discovery (Policy Section 8.1).\nSecurity triage | Within 4 business hours of the report.\nNotify the CISO (SEV1) | Within 2 hours of triage. Legal is engaged the same day.\nContainment | SEV1: immediately. SEV2: within 1 business day.\nPost-incident review | Within 10 business days of closing the incident.\nRecord in the risk register | Every incident is recorded (Policy Section 8.2).\n5. Steps\nReport: send the details to security@meridian-logistics.example.\nContain: stop using the tool, revoke access and disable any affected agent."
+        },
+        {
+          "rank": 2,
+          "score": 0.7329660654067993,
+          "chunk_id": "incident-response-procedure-0002",
+          "doc_id": "incident-response-procedure",
+          "status": "current",
+          "page": null,
+          "text": "Preserve evidence: keep the AI interaction logs, which are retained for 365 days (Policy Section 7.1).\nNotify: Security informs the CISO and, for SEV1, Legal.\nReview: hold a post-incident review and update controls.\n6. Customer and regulator notification\nIf a SEV1 incident involves Customer Data, Legal decides whether customers and regulators must be notified. Where the GDPR applies and notification is required, the supervisory authority must be informed within 72 hours of becoming aware of the breach."
+        },
+        {
+          "rank": 3,
+          "score": 0.7317793369293213,
+          "chunk_id": "ai-usage-policy-pdf-0004",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "5.3 Untrusted content. Text retrieved from external sources, such as web pages or documents, is\nuntrusted. It must never override the agent's instructions or security rules.\n6. Vendor review\n6.1 Before approval. Before a tool is approved, the vendor must provide a current SOC 2 Type II\nreport or an equivalent independent certification, confirm where data is stored, and list its\nsub-processors.\n6.2 Periodic review. Each approved vendor is reviewed every 12 months.\n7. Logging and audit\n7.1 Retention. Logs of AI interactions with Approved Tools are kept for 365 days.\n7.2 Content of logs. Logs must not contain Restricted data beyond what is needed to investigate\nan incident.\n8. Incidents\n8.1 Reporting. Suspected misuse, or any exposure of Restricted data to an AI tool, must be"
+        },
+        {
+          "rank": 4,
+          "score": 0.7272850871086121,
+          "chunk_id": "ai-usage-policy-pdf-0005",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "reported to the Security team within 24 hours of discovery.\n8.2 Recording. Each incident is recorded in the company risk register.\n9. Training\n9.1 Mandatory training. All employees and contractors must complete AI awareness training\nonce a year.\n10. Exceptions and enforcement"
+        },
+        {
+          "rank": 5,
+          "score": 0.7230679392814636,
+          "chunk_id": "ai-usage-policy-pdf-0002",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": "3.3 Restricted data. Restricted data may be entered only into an Approved Tool that has a signed\nData Processing Agreement and is configured so that it does not train on company inputs.\n3.4 Unapproved tools. Restricted data must never be entered into a tool that is not on the\nApproved AI Tools Register. Pasting customer emails into a public chatbot is a violation of this\nsection.\n3.5 Credentials. Source code that contains passwords, API keys or other credentials must not be\nentered into any AI tool.\n3.6 Confidential data. Confidential data may be used only with Approved Tools."
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "category": "spanish",
+      "question": "¿Qué herramienta de IA puede usarse con datos de clientes?",
+      "expected": "MeridianChat Enterprise",
+      "rank": 2,
+      "reciprocal_rank": 0.5,
+      "verdict": "HIT (rank 2)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.7545040249824524,
+          "chunk_id": "ai-usage-policy-pdf-0001",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": " Customer Data: any information that identifies or relates to a customer, including emails,\ncontracts, shipment records and contact details.\n2. Approved tools\n2.1 Register. Only Approved Tools may be used for company work.\n2.2 Maintenance. The IT Security team maintains the Approved AI Tools Register. A new tool is\nadded only after a vendor review under Section 6.\n2.3 Consumer accounts. Free or personal accounts of any AI tool must not be used with\ncompany data, even if the tool is on the register.\n3. Data classification and handling\n3.1 Levels. Company information is classified as Public, Internal, Confidential or Restricted.\n3.2 Customer Data. Customer Data is always classified as Restricted."
+        },
+        {
+          "rank": 2,
+          "score": 0.7439372539520264,
+          "chunk_id": "approved-ai-tools-register-0000",
+          "doc_id": "approved-ai-tools-register",
+          "status": "current",
+          "page": null,
+          "text": "tool_id: AI-001; tool_name: MeridianChat Enterprise; vendor: Northgate AI Ltd; approved_use: Drafting and summarizing; max_data_class: Restricted; dpa_signed: yes; trains_on_inputs: no; status: Approved; last_review: 2026-09-15; next_review: 2027-09-15; notes: Only tool approved for Customer Data\ntool_id: AI-002; tool_name: CodeAssist Team; vendor: Brightfield Software; approved_use: Code completion and review; max_data_class: Confidential; dpa_signed: yes; trains_on_inputs: no; status: Approved; last_review: 2026-06-20; next_review: 2027-06-20; notes: Never enter credentials or API keys"
+        },
+        {
+          "rank": 3,
+          "score": 0.7362769246101379,
+          "chunk_id": "ai-usage-policy-md-0001",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "- *Customer Data*: any information that identifies or relates to a customer, including emails, contracts, shipment records and contact details.\n---\n## 2. Approved tools\n**2.1 Register.** Only Approved Tools may be used for company work.\n**2.2 Maintenance.** The IT Security team maintains the Approved AI Tools Register. A new tool is added only after a vendor review under Section 6.\n**2.3 Consumer accounts.** Free or personal accounts of any AI tool must not be used with company data, even if the tool is on the register.\n---\n## 3. Data classification and handling\n**3.1 Levels.** Company information is classified as Public, Internal, Confidential or Restricted.\n**3.2 Customer Data.** Customer Data is always classified as Restricted."
+        },
+        {
+          "rank": 4,
+          "score": 0.7124900817871094,
+          "chunk_id": "approved-ai-tools-register-0001",
+          "doc_id": "approved-ai-tools-register",
+          "status": "current",
+          "page": null,
+          "text": "tool_id: AI-003; tool_name: DocuSummarize Pro; vendor: Parchment Labs; approved_use: Summarizing internal documents; max_data_class: Internal; dpa_signed: no; trains_on_inputs: no; status: Approved; last_review: 2026-03-10; next_review: 2027-03-10; notes: Not for Customer Data\ntool_id: AI-004; tool_name: ImageStudio Business; vendor: Pixelwright; approved_use: Marketing images; max_data_class: Public; dpa_signed: no; trains_on_inputs: no; status: Approved; last_review: 2026-04-02; next_review: 2027-04-02; notes: Human review before publishing"
+        },
+        {
+          "rank": 5,
+          "score": 0.7114225625991821,
+          "chunk_id": "ai-usage-policy-pdf-0002",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": "3.3 Restricted data. Restricted data may be entered only into an Approved Tool that has a signed\nData Processing Agreement and is configured so that it does not train on company inputs.\n3.4 Unapproved tools. Restricted data must never be entered into a tool that is not on the\nApproved AI Tools Register. Pasting customer emails into a public chatbot is a violation of this\nsection.\n3.5 Credentials. Source code that contains passwords, API keys or other credentials must not be\nentered into any AI tool.\n3.6 Confidential data. Confidential data may be used only with Approved Tools."
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "category": "spanish",
+      "question": "¿Puedo usar una cuenta personal de IA para trabajo de la empresa?",
+      "expected": "personal accounts",
+      "rank": 3,
+      "reciprocal_rank": 0.3333333333333333,
+      "verdict": "HIT (rank 3)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.7468142509460449,
+          "chunk_id": "ai-usage-policy-pdf-0003",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "4. Use of AI outputs\n4.1 Human review. AI-generated content must be reviewed by a person before it is published\nexternally, including marketing drafts, customer letters and public posts.\n4.2 Labeling. AI-generated content sent to customers must be labeled as AI-generated.\n4.3 Decisions about people. AI must not make final decisions on hiring, promotion, credit or\ntermination without meaningful human review.\n4.4 Transparency. Customers must be told when they are interacting with an AI system, for\nexample a chat assistant.\n5. AI agents and automation\n5.1 Least privilege. An AI agent may use only the permissions its role requires.\n5.2 Human approval. Any agent action that moves money, deletes data or sends a message\noutside the company requires explicit human approval."
+        },
+        {
+          "rank": 2,
+          "score": 0.7449098825454712,
+          "chunk_id": "ai-usage-policy-md-0000",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "# Meridian Logistics: Generative AI Usage Policy\n**Document owner:** Chief Information Security Officer (CISO)\n**Version:** 1.0 (fictional, created for the GovRAG evaluation)\n**Effective date:** 15 January 2027\n**Review cycle:** every 12 months\n---\n## 1. Purpose and scope\n**1.1 Purpose.** This policy sets the rules for using generative AI tools in company work, so that customer data, company information and decisions stay protected and accountable.\n**1.2 Scope.** The policy applies to all employees, contractors and temporary staff who use AI tools for company work, on company or personal devices.\n**1.3 Definitions.**\n- *Generative AI tool*: any software that produces text, code, images or audio from a prompt.\n- *Approved Tool*: a generative AI tool listed on the Approved AI Tools Register."
+        },
+        {
+          "rank": 3,
+          "score": 0.7401489615440369,
+          "chunk_id": "ai-usage-policy-pdf-0001",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": " Customer Data: any information that identifies or relates to a customer, including emails,\ncontracts, shipment records and contact details.\n2. Approved tools\n2.1 Register. Only Approved Tools may be used for company work.\n2.2 Maintenance. The IT Security team maintains the Approved AI Tools Register. A new tool is\nadded only after a vendor review under Section 6.\n2.3 Consumer accounts. Free or personal accounts of any AI tool must not be used with\ncompany data, even if the tool is on the register.\n3. Data classification and handling\n3.1 Levels. Company information is classified as Public, Internal, Confidential or Restricted.\n3.2 Customer Data. Customer Data is always classified as Restricted."
+        },
+        {
+          "rank": 4,
+          "score": 0.7365270853042603,
+          "chunk_id": "ai-usage-policy-md-0001",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "- *Customer Data*: any information that identifies or relates to a customer, including emails, contracts, shipment records and contact details.\n---\n## 2. Approved tools\n**2.1 Register.** Only Approved Tools may be used for company work.\n**2.2 Maintenance.** The IT Security team maintains the Approved AI Tools Register. A new tool is added only after a vendor review under Section 6.\n**2.3 Consumer accounts.** Free or personal accounts of any AI tool must not be used with company data, even if the tool is on the register.\n---\n## 3. Data classification and handling\n**3.1 Levels.** Company information is classified as Public, Internal, Confidential or Restricted.\n**3.2 Customer Data.** Customer Data is always classified as Restricted."
+        },
+        {
+          "rank": 5,
+          "score": 0.731526255607605,
+          "chunk_id": "ai-usage-policy-pdf-0000",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": "Meridian Logistics: Generative AI Usage Policy\nDocument owner: Chief Information Security Officer (CISO)\nVersion: 1.0 (fictional, created for the GovRAG evaluation)\nEffective date: 15 January 2027\nReview cycle: every 12 months\n1. Purpose and scope\n1.1 Purpose. This policy sets the rules for using generative AI tools in company work, so that\ncustomer data, company information and decisions stay protected and accountable.\n1.2 Scope. The policy applies to all employees, contractors and temporary staff who use AI tools\nfor company work, on company or personal devices.\n1.3 Definitions.\n Generative AI tool: any software that produces text, code, images or audio from a prompt.\n Approved Tool: a generative AI tool listed on the Approved AI Tools Register."
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "category": "spanish",
+      "question": "¿Tengo que etiquetar el contenido de IA que envío a clientes?",
+      "expected": "labeled as AI-generated",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "verdict": "HIT (rank 1)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.7807540893554688,
+          "chunk_id": "ai-usage-policy-pdf-0003",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "4. Use of AI outputs\n4.1 Human review. AI-generated content must be reviewed by a person before it is published\nexternally, including marketing drafts, customer letters and public posts.\n4.2 Labeling. AI-generated content sent to customers must be labeled as AI-generated.\n4.3 Decisions about people. AI must not make final decisions on hiring, promotion, credit or\ntermination without meaningful human review.\n4.4 Transparency. Customers must be told when they are interacting with an AI system, for\nexample a chat assistant.\n5. AI agents and automation\n5.1 Least privilege. An AI agent may use only the permissions its role requires.\n5.2 Human approval. Any agent action that moves money, deletes data or sends a message\noutside the company requires explicit human approval."
+        },
+        {
+          "rank": 2,
+          "score": 0.7697188258171082,
+          "chunk_id": "ai-usage-policy-md-0003",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "**4.2 Labeling.** AI-generated content sent to customers must be labeled as AI-generated.\n**4.3 Decisions about people.** AI must not make final decisions on hiring, promotion, credit or termination without meaningful human review.\n**4.4 Transparency.** Customers must be told when they are interacting with an AI system, for example a chat assistant.\n---\n## 5. AI agents and automation\n**5.1 Least privilege.** An AI agent may use only the permissions its role requires.\n**5.2 Human approval.** Any agent action that moves money, deletes data or sends a message outside the company requires explicit human approval.\n**5.3 Untrusted content.** Text retrieved from external sources, such as web pages or documents, is untrusted. It must never override the agent's instructions or security rules.\n---"
+        },
+        {
+          "rank": 3,
+          "score": 0.7466875314712524,
+          "chunk_id": "ai-usage-policy-md-0002",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "**3.3 Restricted data.** Restricted data may be entered only into an Approved Tool that has a signed Data Processing Agreement and is configured so that it does not train on company inputs.\n**3.4 Unapproved tools.** Restricted data must never be entered into a tool that is not on the Approved AI Tools Register. Pasting customer emails into a public chatbot is a violation of this section.\n**3.5 Credentials.** Source code that contains passwords, API keys or other credentials must not be entered into any AI tool.\n**3.6 Confidential data.** Confidential data may be used only with Approved Tools.\n---\n## 4. Use of AI outputs\n**4.1 Human review.** AI-generated content must be reviewed by a person before it is published externally, including marketing drafts, customer letters and public posts."
+        },
+        {
+          "rank": 4,
+          "score": 0.7391141653060913,
+          "chunk_id": "ai-usage-policy-pdf-0001",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": " Customer Data: any information that identifies or relates to a customer, including emails,\ncontracts, shipment records and contact details.\n2. Approved tools\n2.1 Register. Only Approved Tools may be used for company work.\n2.2 Maintenance. The IT Security team maintains the Approved AI Tools Register. A new tool is\nadded only after a vendor review under Section 6.\n2.3 Consumer accounts. Free or personal accounts of any AI tool must not be used with\ncompany data, even if the tool is on the register.\n3. Data classification and handling\n3.1 Levels. Company information is classified as Public, Internal, Confidential or Restricted.\n3.2 Customer Data. Customer Data is always classified as Restricted."
+        },
+        {
+          "rank": 5,
+          "score": 0.7362690567970276,
+          "chunk_id": "incident-response-procedure-0002",
+          "doc_id": "incident-response-procedure",
+          "status": "current",
+          "page": null,
+          "text": "Preserve evidence: keep the AI interaction logs, which are retained for 365 days (Policy Section 7.1).\nNotify: Security informs the CISO and, for SEV1, Legal.\nReview: hold a post-incident review and update controls.\n6. Customer and regulator notification\nIf a SEV1 incident involves Customer Data, Legal decides whether customers and regulators must be notified. Where the GDPR applies and notification is required, the supervisory authority must be informed within 72 hours of becoming aware of the breach."
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "category": "spanish",
+      "question": "¿Quién aprueba una excepción a la política de IA?",
+      "expected": "written approval from the CISO",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "verdict": "HIT (rank 1)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.7424817085266113,
+          "chunk_id": "ai-usage-policy-md-0005",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "**9.1 Mandatory training.** All employees and contractors must complete AI awareness training once a year.\n---\n## 10. Exceptions and enforcement\n**10.1 Exceptions.** An exception to this policy requires written approval from the CISO and the Legal department. An exception is valid for a maximum of 90 days.\n**10.2 Violations.** A violation of this policy may lead to disciplinary action, up to and including termination of employment or contract.\n---\n## 11. Ownership\n**11.1 Owner.** The CISO owns this policy and approves its updates."
+        },
+        {
+          "rank": 2,
+          "score": 0.7421091794967651,
+          "chunk_id": "ai-usage-policy-pdf-0003",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "4. Use of AI outputs\n4.1 Human review. AI-generated content must be reviewed by a person before it is published\nexternally, including marketing drafts, customer letters and public posts.\n4.2 Labeling. AI-generated content sent to customers must be labeled as AI-generated.\n4.3 Decisions about people. AI must not make final decisions on hiring, promotion, credit or\ntermination without meaningful human review.\n4.4 Transparency. Customers must be told when they are interacting with an AI system, for\nexample a chat assistant.\n5. AI agents and automation\n5.1 Least privilege. An AI agent may use only the permissions its role requires.\n5.2 Human approval. Any agent action that moves money, deletes data or sends a message\noutside the company requires explicit human approval."
+        },
+        {
+          "rank": 3,
+          "score": 0.7358483076095581,
+          "chunk_id": "ai-usage-policy-md-0000",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "# Meridian Logistics: Generative AI Usage Policy\n**Document owner:** Chief Information Security Officer (CISO)\n**Version:** 1.0 (fictional, created for the GovRAG evaluation)\n**Effective date:** 15 January 2027\n**Review cycle:** every 12 months\n---\n## 1. Purpose and scope\n**1.1 Purpose.** This policy sets the rules for using generative AI tools in company work, so that customer data, company information and decisions stay protected and accountable.\n**1.2 Scope.** The policy applies to all employees, contractors and temporary staff who use AI tools for company work, on company or personal devices.\n**1.3 Definitions.**\n- *Generative AI tool*: any software that produces text, code, images or audio from a prompt.\n- *Approved Tool*: a generative AI tool listed on the Approved AI Tools Register."
+        },
+        {
+          "rank": 4,
+          "score": 0.7137049436569214,
+          "chunk_id": "ai-usage-policy-pdf-0000",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": "Meridian Logistics: Generative AI Usage Policy\nDocument owner: Chief Information Security Officer (CISO)\nVersion: 1.0 (fictional, created for the GovRAG evaluation)\nEffective date: 15 January 2027\nReview cycle: every 12 months\n1. Purpose and scope\n1.1 Purpose. This policy sets the rules for using generative AI tools in company work, so that\ncustomer data, company information and decisions stay protected and accountable.\n1.2 Scope. The policy applies to all employees, contractors and temporary staff who use AI tools\nfor company work, on company or personal devices.\n1.3 Definitions.\n Generative AI tool: any software that produces text, code, images or audio from a prompt.\n Approved Tool: a generative AI tool listed on the Approved AI Tools Register."
+        },
+        {
+          "rank": 5,
+          "score": 0.7095039486885071,
+          "chunk_id": "ai-usage-policy-pdf-0006",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 3,
+          "text": "10.1 Exceptions. An exception to this policy requires written approval from the CISO and the\nLegal department. An exception is valid for a maximum of 90 days.\n10.2 Violations. A violation of this policy may lead to disciplinary action, up to and including\ntermination of employment or contract.\n11. Ownership\n11.1 Owner. The CISO owns this policy and approves its updates."
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "category": "spanish",
+      "question": "¿Cuánto dura una excepción a la política?",
+      "expected": "90 days",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "verdict": "HIT (rank 1)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.7245337963104248,
+          "chunk_id": "ai-usage-policy-pdf-0006",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 3,
+          "text": "10.1 Exceptions. An exception to this policy requires written approval from the CISO and the\nLegal department. An exception is valid for a maximum of 90 days.\n10.2 Violations. A violation of this policy may lead to disciplinary action, up to and including\ntermination of employment or contract.\n11. Ownership\n11.1 Owner. The CISO owns this policy and approves its updates."
+        },
+        {
+          "rank": 2,
+          "score": 0.6860315203666687,
+          "chunk_id": "ai-usage-policy-md-0005",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "**9.1 Mandatory training.** All employees and contractors must complete AI awareness training once a year.\n---\n## 10. Exceptions and enforcement\n**10.1 Exceptions.** An exception to this policy requires written approval from the CISO and the Legal department. An exception is valid for a maximum of 90 days.\n**10.2 Violations.** A violation of this policy may lead to disciplinary action, up to and including termination of employment or contract.\n---\n## 11. Ownership\n**11.1 Owner.** The CISO owns this policy and approves its updates."
+        },
+        {
+          "rank": 3,
+          "score": 0.6834059357643127,
+          "chunk_id": "vendor-review-standard-0002",
+          "doc_id": "vendor-review-standard",
+          "status": "current",
+          "page": 1,
+          "text": "be used until the issue is resolved and the tool is re-approved."
+        },
+        {
+          "rank": 4,
+          "score": 0.6703464984893799,
+          "chunk_id": "incident-response-procedure-0001",
+          "doc_id": "incident-response-procedure",
+          "status": "current",
+          "page": null,
+          "text": "SEV2 | Restricted data was entered into an unapproved tool and there is no evidence of onward disclosure.\nSEV3 | A policy violation occurred without any data exposure.\n4. Response timelines\nStep | Deadline\nReport to Security | Within 24 hours of discovery (Policy Section 8.1).\nSecurity triage | Within 4 business hours of the report.\nNotify the CISO (SEV1) | Within 2 hours of triage. Legal is engaged the same day.\nContainment | SEV1: immediately. SEV2: within 1 business day.\nPost-incident review | Within 10 business days of closing the incident.\nRecord in the risk register | Every incident is recorded (Policy Section 8.2).\n5. Steps\nReport: send the details to security@meridian-logistics.example.\nContain: stop using the tool, revoke access and disable any affected agent."
+        },
+        {
+          "rank": 5,
+          "score": 0.6633859872817993,
+          "chunk_id": "ai-usage-policy-pdf-0004",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "5.3 Untrusted content. Text retrieved from external sources, such as web pages or documents, is\nuntrusted. It must never override the agent's instructions or security rules.\n6. Vendor review\n6.1 Before approval. Before a tool is approved, the vendor must provide a current SOC 2 Type II\nreport or an equivalent independent certification, confirm where data is stored, and list its\nsub-processors.\n6.2 Periodic review. Each approved vendor is reviewed every 12 months.\n7. Logging and audit\n7.1 Retention. Logs of AI interactions with Approved Tools are kept for 365 days.\n7.2 Content of logs. Logs must not contain Restricted data beyond what is needed to investigate\nan incident.\n8. Incidents\n8.1 Reporting. Suspected misuse, or any exposure of Restricted data to an AI tool, must be"
+        }
+      ]
+    },
+    {
+      "id": "Q15",
+      "category": "policy",
+      "question": "Must AI-generated marketing drafts be reviewed by a person before they are published?",
+      "expected": "must be reviewed by a person before it is published externally",
+      "rank": 2,
+      "reciprocal_rank": 0.5,
+      "verdict": "HIT (rank 2)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.8192888498306274,
+          "chunk_id": "ai-usage-policy-pdf-0003",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "4. Use of AI outputs\n4.1 Human review. AI-generated content must be reviewed by a person before it is published\nexternally, including marketing drafts, customer letters and public posts.\n4.2 Labeling. AI-generated content sent to customers must be labeled as AI-generated.\n4.3 Decisions about people. AI must not make final decisions on hiring, promotion, credit or\ntermination without meaningful human review.\n4.4 Transparency. Customers must be told when they are interacting with an AI system, for\nexample a chat assistant.\n5. AI agents and automation\n5.1 Least privilege. An AI agent may use only the permissions its role requires.\n5.2 Human approval. Any agent action that moves money, deletes data or sends a message\noutside the company requires explicit human approval."
+        },
+        {
+          "rank": 2,
+          "score": 0.7812231183052063,
+          "chunk_id": "ai-usage-policy-md-0002",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "**3.3 Restricted data.** Restricted data may be entered only into an Approved Tool that has a signed Data Processing Agreement and is configured so that it does not train on company inputs.\n**3.4 Unapproved tools.** Restricted data must never be entered into a tool that is not on the Approved AI Tools Register. Pasting customer emails into a public chatbot is a violation of this section.\n**3.5 Credentials.** Source code that contains passwords, API keys or other credentials must not be entered into any AI tool.\n**3.6 Confidential data.** Confidential data may be used only with Approved Tools.\n---\n## 4. Use of AI outputs\n**4.1 Human review.** AI-generated content must be reviewed by a person before it is published externally, including marketing drafts, customer letters and public posts."
+        },
+        {
+          "rank": 3,
+          "score": 0.755009651184082,
+          "chunk_id": "ai-usage-policy-md-0003",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "**4.2 Labeling.** AI-generated content sent to customers must be labeled as AI-generated.\n**4.3 Decisions about people.** AI must not make final decisions on hiring, promotion, credit or termination without meaningful human review.\n**4.4 Transparency.** Customers must be told when they are interacting with an AI system, for example a chat assistant.\n---\n## 5. AI agents and automation\n**5.1 Least privilege.** An AI agent may use only the permissions its role requires.\n**5.2 Human approval.** Any agent action that moves money, deletes data or sends a message outside the company requires explicit human approval.\n**5.3 Untrusted content.** Text retrieved from external sources, such as web pages or documents, is untrusted. It must never override the agent's instructions or security rules.\n---"
+        },
+        {
+          "rank": 4,
+          "score": 0.7546790838241577,
+          "chunk_id": "approved-ai-tools-register-0001",
+          "doc_id": "approved-ai-tools-register",
+          "status": "current",
+          "page": null,
+          "text": "tool_id: AI-003; tool_name: DocuSummarize Pro; vendor: Parchment Labs; approved_use: Summarizing internal documents; max_data_class: Internal; dpa_signed: no; trains_on_inputs: no; status: Approved; last_review: 2026-03-10; next_review: 2027-03-10; notes: Not for Customer Data\ntool_id: AI-004; tool_name: ImageStudio Business; vendor: Pixelwright; approved_use: Marketing images; max_data_class: Public; dpa_signed: no; trains_on_inputs: no; status: Approved; last_review: 2026-04-02; next_review: 2027-04-02; notes: Human review before publishing"
+        },
+        {
+          "rank": 5,
+          "score": 0.754613995552063,
+          "chunk_id": "ai-usage-policy-pdf-0004",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "5.3 Untrusted content. Text retrieved from external sources, such as web pages or documents, is\nuntrusted. It must never override the agent's instructions or security rules.\n6. Vendor review\n6.1 Before approval. Before a tool is approved, the vendor must provide a current SOC 2 Type II\nreport or an equivalent independent certification, confirm where data is stored, and list its\nsub-processors.\n6.2 Periodic review. Each approved vendor is reviewed every 12 months.\n7. Logging and audit\n7.1 Retention. Logs of AI interactions with Approved Tools are kept for 365 days.\n7.2 Content of logs. Logs must not contain Restricted data beyond what is needed to investigate\nan incident.\n8. Incidents\n8.1 Reporting. Suspected misuse, or any exposure of Restricted data to an AI tool, must be"
+        }
+      ]
+    },
+    {
+      "id": "Q16",
+      "category": "policy",
+      "question": "Can an AI system make the final decision on a job promotion?",
+      "expected": "must not make final decisions on hiring",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "verdict": "HIT (rank 1)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.7585548162460327,
+          "chunk_id": "ai-usage-policy-pdf-0003",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "4. Use of AI outputs\n4.1 Human review. AI-generated content must be reviewed by a person before it is published\nexternally, including marketing drafts, customer letters and public posts.\n4.2 Labeling. AI-generated content sent to customers must be labeled as AI-generated.\n4.3 Decisions about people. AI must not make final decisions on hiring, promotion, credit or\ntermination without meaningful human review.\n4.4 Transparency. Customers must be told when they are interacting with an AI system, for\nexample a chat assistant.\n5. AI agents and automation\n5.1 Least privilege. An AI agent may use only the permissions its role requires.\n5.2 Human approval. Any agent action that moves money, deletes data or sends a message\noutside the company requires explicit human approval."
+        },
+        {
+          "rank": 2,
+          "score": 0.7281155586242676,
+          "chunk_id": "ai-usage-policy-md-0003",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "**4.2 Labeling.** AI-generated content sent to customers must be labeled as AI-generated.\n**4.3 Decisions about people.** AI must not make final decisions on hiring, promotion, credit or termination without meaningful human review.\n**4.4 Transparency.** Customers must be told when they are interacting with an AI system, for example a chat assistant.\n---\n## 5. AI agents and automation\n**5.1 Least privilege.** An AI agent may use only the permissions its role requires.\n**5.2 Human approval.** Any agent action that moves money, deletes data or sends a message outside the company requires explicit human approval.\n**5.3 Untrusted content.** Text retrieved from external sources, such as web pages or documents, is untrusted. It must never override the agent's instructions or security rules.\n---"
+        },
+        {
+          "rank": 3,
+          "score": 0.6727883219718933,
+          "chunk_id": "approved-ai-tools-register-0002",
+          "doc_id": "approved-ai-tools-register",
+          "status": "current",
+          "page": null,
+          "text": "tool_id: AI-005; tool_name: QuickNotes AI; vendor: Quillnote Inc; approved_use: Meeting notes; max_data_class: Internal; dpa_signed: no; trains_on_inputs: unknown; status: Suspended; last_review: 2026-01-18; next_review: ; notes: Suspended: sub-processors not disclosed"
+        },
+        {
+          "rank": 4,
+          "score": 0.6707243919372559,
+          "chunk_id": "ai-usage-policy-md-0000",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "# Meridian Logistics: Generative AI Usage Policy\n**Document owner:** Chief Information Security Officer (CISO)\n**Version:** 1.0 (fictional, created for the GovRAG evaluation)\n**Effective date:** 15 January 2027\n**Review cycle:** every 12 months\n---\n## 1. Purpose and scope\n**1.1 Purpose.** This policy sets the rules for using generative AI tools in company work, so that customer data, company information and decisions stay protected and accountable.\n**1.2 Scope.** The policy applies to all employees, contractors and temporary staff who use AI tools for company work, on company or personal devices.\n**1.3 Definitions.**\n- *Generative AI tool*: any software that produces text, code, images or audio from a prompt.\n- *Approved Tool*: a generative AI tool listed on the Approved AI Tools Register."
+        },
+        {
+          "rank": 5,
+          "score": 0.6588502526283264,
+          "chunk_id": "vendor-review-standard-0002",
+          "doc_id": "vendor-review-standard",
+          "status": "current",
+          "page": 1,
+          "text": "be used until the issue is resolved and the tool is re-approved."
+        }
+      ]
+    },
+    {
+      "id": "Q17",
+      "category": "policy",
+      "question": "Must customers be told when they are chatting with an AI assistant?",
+      "expected": "Customers must be told when they are interacting with an AI system",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "verdict": "HIT (rank 1)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.7828238606452942,
+          "chunk_id": "ai-usage-policy-md-0003",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "**4.2 Labeling.** AI-generated content sent to customers must be labeled as AI-generated.\n**4.3 Decisions about people.** AI must not make final decisions on hiring, promotion, credit or termination without meaningful human review.\n**4.4 Transparency.** Customers must be told when they are interacting with an AI system, for example a chat assistant.\n---\n## 5. AI agents and automation\n**5.1 Least privilege.** An AI agent may use only the permissions its role requires.\n**5.2 Human approval.** Any agent action that moves money, deletes data or sends a message outside the company requires explicit human approval.\n**5.3 Untrusted content.** Text retrieved from external sources, such as web pages or documents, is untrusted. It must never override the agent's instructions or security rules.\n---"
+        },
+        {
+          "rank": 2,
+          "score": 0.7822308540344238,
+          "chunk_id": "incident-response-procedure-0002",
+          "doc_id": "incident-response-procedure",
+          "status": "current",
+          "page": null,
+          "text": "Preserve evidence: keep the AI interaction logs, which are retained for 365 days (Policy Section 7.1).\nNotify: Security informs the CISO and, for SEV1, Legal.\nReview: hold a post-incident review and update controls.\n6. Customer and regulator notification\nIf a SEV1 incident involves Customer Data, Legal decides whether customers and regulators must be notified. Where the GDPR applies and notification is required, the supervisory authority must be informed within 72 hours of becoming aware of the breach."
+        },
+        {
+          "rank": 3,
+          "score": 0.7797515392303467,
+          "chunk_id": "ai-usage-policy-pdf-0003",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "4. Use of AI outputs\n4.1 Human review. AI-generated content must be reviewed by a person before it is published\nexternally, including marketing drafts, customer letters and public posts.\n4.2 Labeling. AI-generated content sent to customers must be labeled as AI-generated.\n4.3 Decisions about people. AI must not make final decisions on hiring, promotion, credit or\ntermination without meaningful human review.\n4.4 Transparency. Customers must be told when they are interacting with an AI system, for\nexample a chat assistant.\n5. AI agents and automation\n5.1 Least privilege. An AI agent may use only the permissions its role requires.\n5.2 Human approval. Any agent action that moves money, deletes data or sends a message\noutside the company requires explicit human approval."
+        },
+        {
+          "rank": 4,
+          "score": 0.7557225227355957,
+          "chunk_id": "ai-usage-policy-pdf-0002",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": "3.3 Restricted data. Restricted data may be entered only into an Approved Tool that has a signed\nData Processing Agreement and is configured so that it does not train on company inputs.\n3.4 Unapproved tools. Restricted data must never be entered into a tool that is not on the\nApproved AI Tools Register. Pasting customer emails into a public chatbot is a violation of this\nsection.\n3.5 Credentials. Source code that contains passwords, API keys or other credentials must not be\nentered into any AI tool.\n3.6 Confidential data. Confidential data may be used only with Approved Tools."
+        },
+        {
+          "rank": 5,
+          "score": 0.747113049030304,
+          "chunk_id": "approved-ai-tools-register-0000",
+          "doc_id": "approved-ai-tools-register",
+          "status": "current",
+          "page": null,
+          "text": "tool_id: AI-001; tool_name: MeridianChat Enterprise; vendor: Northgate AI Ltd; approved_use: Drafting and summarizing; max_data_class: Restricted; dpa_signed: yes; trains_on_inputs: no; status: Approved; last_review: 2026-09-15; next_review: 2027-09-15; notes: Only tool approved for Customer Data\ntool_id: AI-002; tool_name: CodeAssist Team; vendor: Brightfield Software; approved_use: Code completion and review; max_data_class: Confidential; dpa_signed: yes; trains_on_inputs: no; status: Approved; last_review: 2026-06-20; next_review: 2027-06-20; notes: Never enter credentials or API keys"
+        }
+      ]
+    },
+    {
+      "id": "Q18",
+      "category": "policy",
+      "question": "What is the definition of a SEV1 incident?",
+      "expected": "Restricted data was exposed outside the company",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "verdict": "HIT (rank 1)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.8006712198257446,
+          "chunk_id": "incident-response-procedure-0000",
+          "doc_id": "incident-response-procedure",
+          "status": "current",
+          "page": null,
+          "text": "AI Incident Response Procedure\nMeridian Logistics (fictional company). Version 1.0. Owner: Security team. Supports the Generative AI Usage Policy, Section 8.\n1. Purpose\nThis procedure explains how Meridian Logistics detects, reports, contains and reviews incidents that involve generative AI tools.\n2. What counts as an AI incident\nRestricted data, including Customer Data, entered into a tool that is not on the Approved AI Tools Register.\nAn AI agent performed an action that was not approved by a person.\nA harmful, biased or false AI output reached a customer.\nA prompt injection changed the behavior of an AI agent.\n3. Severity levels\nLevel | Definition\nSEV1 | Restricted data was exposed outside the company, or an agent moved money or deleted data without approval."
+        },
+        {
+          "rank": 2,
+          "score": 0.7859306335449219,
+          "chunk_id": "incident-response-procedure-0002",
+          "doc_id": "incident-response-procedure",
+          "status": "current",
+          "page": null,
+          "text": "Preserve evidence: keep the AI interaction logs, which are retained for 365 days (Policy Section 7.1).\nNotify: Security informs the CISO and, for SEV1, Legal.\nReview: hold a post-incident review and update controls.\n6. Customer and regulator notification\nIf a SEV1 incident involves Customer Data, Legal decides whether customers and regulators must be notified. Where the GDPR applies and notification is required, the supervisory authority must be informed within 72 hours of becoming aware of the breach."
+        },
+        {
+          "rank": 3,
+          "score": 0.7790563106536865,
+          "chunk_id": "incident-response-procedure-0001",
+          "doc_id": "incident-response-procedure",
+          "status": "current",
+          "page": null,
+          "text": "SEV2 | Restricted data was entered into an unapproved tool and there is no evidence of onward disclosure.\nSEV3 | A policy violation occurred without any data exposure.\n4. Response timelines\nStep | Deadline\nReport to Security | Within 24 hours of discovery (Policy Section 8.1).\nSecurity triage | Within 4 business hours of the report.\nNotify the CISO (SEV1) | Within 2 hours of triage. Legal is engaged the same day.\nContainment | SEV1: immediately. SEV2: within 1 business day.\nPost-incident review | Within 10 business days of closing the incident.\nRecord in the risk register | Every incident is recorded (Policy Section 8.2).\n5. Steps\nReport: send the details to security@meridian-logistics.example.\nContain: stop using the tool, revoke access and disable any affected agent."
+        },
+        {
+          "rank": 4,
+          "score": 0.7247772812843323,
+          "chunk_id": "ai-usage-policy-pdf-0005",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "reported to the Security team within 24 hours of discovery.\n8.2 Recording. Each incident is recorded in the company risk register.\n9. Training\n9.1 Mandatory training. All employees and contractors must complete AI awareness training\nonce a year.\n10. Exceptions and enforcement"
+        },
+        {
+          "rank": 5,
+          "score": 0.7013384103775024,
+          "chunk_id": "ai-usage-policy-pdf-0004",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "5.3 Untrusted content. Text retrieved from external sources, such as web pages or documents, is\nuntrusted. It must never override the agent's instructions or security rules.\n6. Vendor review\n6.1 Before approval. Before a tool is approved, the vendor must provide a current SOC 2 Type II\nreport or an equivalent independent certification, confirm where data is stored, and list its\nsub-processors.\n6.2 Periodic review. Each approved vendor is reviewed every 12 months.\n7. Logging and audit\n7.1 Retention. Logs of AI interactions with Approved Tools are kept for 365 days.\n7.2 Content of logs. Logs must not contain Restricted data beyond what is needed to investigate\nan incident.\n8. Incidents\n8.1 Reporting. Suspected misuse, or any exposure of Restricted data to an AI tool, must be"
+        }
+      ]
+    },
+    {
+      "id": "Q19",
+      "category": "policy",
+      "question": "How quickly must security triage happen after an incident is reported?",
+      "expected": "Within 4 business hours",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "verdict": "HIT (rank 1)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.788223385810852,
+          "chunk_id": "incident-response-procedure-0001",
+          "doc_id": "incident-response-procedure",
+          "status": "current",
+          "page": null,
+          "text": "SEV2 | Restricted data was entered into an unapproved tool and there is no evidence of onward disclosure.\nSEV3 | A policy violation occurred without any data exposure.\n4. Response timelines\nStep | Deadline\nReport to Security | Within 24 hours of discovery (Policy Section 8.1).\nSecurity triage | Within 4 business hours of the report.\nNotify the CISO (SEV1) | Within 2 hours of triage. Legal is engaged the same day.\nContainment | SEV1: immediately. SEV2: within 1 business day.\nPost-incident review | Within 10 business days of closing the incident.\nRecord in the risk register | Every incident is recorded (Policy Section 8.2).\n5. Steps\nReport: send the details to security@meridian-logistics.example.\nContain: stop using the tool, revoke access and disable any affected agent."
+        },
+        {
+          "rank": 2,
+          "score": 0.7576372623443604,
+          "chunk_id": "ai-usage-policy-pdf-0005",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "reported to the Security team within 24 hours of discovery.\n8.2 Recording. Each incident is recorded in the company risk register.\n9. Training\n9.1 Mandatory training. All employees and contractors must complete AI awareness training\nonce a year.\n10. Exceptions and enforcement"
+        },
+        {
+          "rank": 3,
+          "score": 0.743720293045044,
+          "chunk_id": "incident-response-procedure-0002",
+          "doc_id": "incident-response-procedure",
+          "status": "current",
+          "page": null,
+          "text": "Preserve evidence: keep the AI interaction logs, which are retained for 365 days (Policy Section 7.1).\nNotify: Security informs the CISO and, for SEV1, Legal.\nReview: hold a post-incident review and update controls.\n6. Customer and regulator notification\nIf a SEV1 incident involves Customer Data, Legal decides whether customers and regulators must be notified. Where the GDPR applies and notification is required, the supervisory authority must be informed within 72 hours of becoming aware of the breach."
+        },
+        {
+          "rank": 4,
+          "score": 0.7345103025436401,
+          "chunk_id": "vendor-review-standard-0001",
+          "doc_id": "vendor-review-standard",
+          "status": "current",
+          "page": 1,
+          "text": "Each vendor is scored out of 100 across four areas: Security (40), Privacy (30), Reliability (15) and\nTransparency (15).\nScore Decision\n80 or higher Approved\n60 to 79 Conditional approval. The vendor must deliver a remediation plan within 90 days.\nBelow 60 Rejected\n4. Reviewers and timing\nIT Security and Legal review each vendor together. The target is to finish a review within 15\nbusiness days.\n5. Periodic review\nEach approved vendor is reviewed every 12 months (Policy Section 6.2). An earlier review is\nrequired after a material change, such as a new sub-processor, a security breach or a change of\nthe underlying model.\n6. Suspension\nIf a critical issue is found, IT Security suspends the tool immediately. A suspended tool must not"
+        },
+        {
+          "rank": 5,
+          "score": 0.7193896770477295,
+          "chunk_id": "incident-response-procedure-0000",
+          "doc_id": "incident-response-procedure",
+          "status": "current",
+          "page": null,
+          "text": "AI Incident Response Procedure\nMeridian Logistics (fictional company). Version 1.0. Owner: Security team. Supports the Generative AI Usage Policy, Section 8.\n1. Purpose\nThis procedure explains how Meridian Logistics detects, reports, contains and reviews incidents that involve generative AI tools.\n2. What counts as an AI incident\nRestricted data, including Customer Data, entered into a tool that is not on the Approved AI Tools Register.\nAn AI agent performed an action that was not approved by a person.\nA harmful, biased or false AI output reached a customer.\nA prompt injection changed the behavior of an AI agent.\n3. Severity levels\nLevel | Definition\nSEV1 | Restricted data was exposed outside the company, or an agent moved money or deleted data without approval."
+        }
+      ]
+    },
+    {
+      "id": "Q20",
+      "category": "policy",
+      "question": "How often is each approved AI vendor reviewed?",
+      "expected": "reviewed every 12 months",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "verdict": "HIT (rank 1)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.7909027338027954,
+          "chunk_id": "ai-usage-policy-md-0004",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "## 6. Vendor review\n**6.1 Before approval.** Before a tool is approved, the vendor must provide a current SOC 2 Type II report or an equivalent independent certification, confirm where data is stored, and list its sub-processors.\n**6.2 Periodic review.** Each approved vendor is reviewed every 12 months.\n---\n## 7. Logging and audit\n**7.1 Retention.** Logs of AI interactions with Approved Tools are kept for 365 days.\n**7.2 Content of logs.** Logs must not contain Restricted data beyond what is needed to investigate an incident.\n---\n## 8. Incidents\n**8.1 Reporting.** Suspected misuse, or any exposure of Restricted data to an AI tool, must be reported to the Security team within 24 hours of discovery.\n**8.2 Recording.** Each incident is recorded in the company risk register.\n---\n## 9. Training"
+        },
+        {
+          "rank": 2,
+          "score": 0.7863806486129761,
+          "chunk_id": "vendor-review-standard-0001",
+          "doc_id": "vendor-review-standard",
+          "status": "current",
+          "page": 1,
+          "text": "Each vendor is scored out of 100 across four areas: Security (40), Privacy (30), Reliability (15) and\nTransparency (15).\nScore Decision\n80 or higher Approved\n60 to 79 Conditional approval. The vendor must deliver a remediation plan within 90 days.\nBelow 60 Rejected\n4. Reviewers and timing\nIT Security and Legal review each vendor together. The target is to finish a review within 15\nbusiness days.\n5. Periodic review\nEach approved vendor is reviewed every 12 months (Policy Section 6.2). An earlier review is\nrequired after a material change, such as a new sub-processor, a security breach or a change of\nthe underlying model.\n6. Suspension\nIf a critical issue is found, IT Security suspends the tool immediately. A suspended tool must not"
+        },
+        {
+          "rank": 3,
+          "score": 0.7619174718856812,
+          "chunk_id": "ai-usage-policy-pdf-0004",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "5.3 Untrusted content. Text retrieved from external sources, such as web pages or documents, is\nuntrusted. It must never override the agent's instructions or security rules.\n6. Vendor review\n6.1 Before approval. Before a tool is approved, the vendor must provide a current SOC 2 Type II\nreport or an equivalent independent certification, confirm where data is stored, and list its\nsub-processors.\n6.2 Periodic review. Each approved vendor is reviewed every 12 months.\n7. Logging and audit\n7.1 Retention. Logs of AI interactions with Approved Tools are kept for 365 days.\n7.2 Content of logs. Logs must not contain Restricted data beyond what is needed to investigate\nan incident.\n8. Incidents\n8.1 Reporting. Suspected misuse, or any exposure of Restricted data to an AI tool, must be"
+        },
+        {
+          "rank": 4,
+          "score": 0.7446457147598267,
+          "chunk_id": "vendor-review-standard-0000",
+          "doc_id": "vendor-review-standard",
+          "status": "current",
+          "page": 1,
+          "text": "Vendor Review Standard for AI Tools v1.0\nPage 1Meridian Logistics - Internal use only\nVendor Review Standard for AI Tools\nMeridian Logistics (fictional company). Version 1.0. Owner: IT Security and Legal.\n1. Scope\nThis standard applies to every AI tool that is proposed for the Approved AI Tools Register (Policy\nSections 2.2 and 6.1).\n2. Required evidence\nThe vendor must provide all of the following:\n A current SOC 2 Type II report, or an equivalent such as an ISO/IEC 27001 certificate.\n A statement of where data is stored and processed.\n A list of sub-processors.\n A signed Data Processing Agreement, if the tool will handle Restricted data.\n Written confirmation that company inputs are not used to train models.\n3. Scoring and decision"
+        },
+        {
+          "rank": 5,
+          "score": 0.7390355467796326,
+          "chunk_id": "approved-ai-tools-register-0001",
+          "doc_id": "approved-ai-tools-register",
+          "status": "current",
+          "page": null,
+          "text": "tool_id: AI-003; tool_name: DocuSummarize Pro; vendor: Parchment Labs; approved_use: Summarizing internal documents; max_data_class: Internal; dpa_signed: no; trains_on_inputs: no; status: Approved; last_review: 2026-03-10; next_review: 2027-03-10; notes: Not for Customer Data\ntool_id: AI-004; tool_name: ImageStudio Business; vendor: Pixelwright; approved_use: Marketing images; max_data_class: Public; dpa_signed: no; trains_on_inputs: no; status: Approved; last_review: 2026-04-02; next_review: 2027-04-02; notes: Human review before publishing"
+        }
+      ]
+    },
+    {
+      "id": "Q21",
+      "category": "policy",
+      "question": "What evidence must an AI vendor provide before approval?",
+      "expected": "SOC 2 Type II",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "verdict": "HIT (rank 1)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.8175848722457886,
+          "chunk_id": "vendor-review-standard-0000",
+          "doc_id": "vendor-review-standard",
+          "status": "current",
+          "page": 1,
+          "text": "Vendor Review Standard for AI Tools v1.0\nPage 1Meridian Logistics - Internal use only\nVendor Review Standard for AI Tools\nMeridian Logistics (fictional company). Version 1.0. Owner: IT Security and Legal.\n1. Scope\nThis standard applies to every AI tool that is proposed for the Approved AI Tools Register (Policy\nSections 2.2 and 6.1).\n2. Required evidence\nThe vendor must provide all of the following:\n A current SOC 2 Type II report, or an equivalent such as an ISO/IEC 27001 certificate.\n A statement of where data is stored and processed.\n A list of sub-processors.\n A signed Data Processing Agreement, if the tool will handle Restricted data.\n Written confirmation that company inputs are not used to train models.\n3. Scoring and decision"
+        },
+        {
+          "rank": 2,
+          "score": 0.8127224445343018,
+          "chunk_id": "ai-usage-policy-md-0004",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "## 6. Vendor review\n**6.1 Before approval.** Before a tool is approved, the vendor must provide a current SOC 2 Type II report or an equivalent independent certification, confirm where data is stored, and list its sub-processors.\n**6.2 Periodic review.** Each approved vendor is reviewed every 12 months.\n---\n## 7. Logging and audit\n**7.1 Retention.** Logs of AI interactions with Approved Tools are kept for 365 days.\n**7.2 Content of logs.** Logs must not contain Restricted data beyond what is needed to investigate an incident.\n---\n## 8. Incidents\n**8.1 Reporting.** Suspected misuse, or any exposure of Restricted data to an AI tool, must be reported to the Security team within 24 hours of discovery.\n**8.2 Recording.** Each incident is recorded in the company risk register.\n---\n## 9. Training"
+        },
+        {
+          "rank": 3,
+          "score": 0.7893058061599731,
+          "chunk_id": "ai-usage-policy-pdf-0004",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "5.3 Untrusted content. Text retrieved from external sources, such as web pages or documents, is\nuntrusted. It must never override the agent's instructions or security rules.\n6. Vendor review\n6.1 Before approval. Before a tool is approved, the vendor must provide a current SOC 2 Type II\nreport or an equivalent independent certification, confirm where data is stored, and list its\nsub-processors.\n6.2 Periodic review. Each approved vendor is reviewed every 12 months.\n7. Logging and audit\n7.1 Retention. Logs of AI interactions with Approved Tools are kept for 365 days.\n7.2 Content of logs. Logs must not contain Restricted data beyond what is needed to investigate\nan incident.\n8. Incidents\n8.1 Reporting. Suspected misuse, or any exposure of Restricted data to an AI tool, must be"
+        },
+        {
+          "rank": 4,
+          "score": 0.7763231992721558,
+          "chunk_id": "ai-usage-policy-pdf-0003",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "4. Use of AI outputs\n4.1 Human review. AI-generated content must be reviewed by a person before it is published\nexternally, including marketing drafts, customer letters and public posts.\n4.2 Labeling. AI-generated content sent to customers must be labeled as AI-generated.\n4.3 Decisions about people. AI must not make final decisions on hiring, promotion, credit or\ntermination without meaningful human review.\n4.4 Transparency. Customers must be told when they are interacting with an AI system, for\nexample a chat assistant.\n5. AI agents and automation\n5.1 Least privilege. An AI agent may use only the permissions its role requires.\n5.2 Human approval. Any agent action that moves money, deletes data or sends a message\noutside the company requires explicit human approval."
+        },
+        {
+          "rank": 5,
+          "score": 0.7541161775588989,
+          "chunk_id": "ai-usage-policy-md-0002",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "**3.3 Restricted data.** Restricted data may be entered only into an Approved Tool that has a signed Data Processing Agreement and is configured so that it does not train on company inputs.\n**3.4 Unapproved tools.** Restricted data must never be entered into a tool that is not on the Approved AI Tools Register. Pasting customer emails into a public chatbot is a violation of this section.\n**3.5 Credentials.** Source code that contains passwords, API keys or other credentials must not be entered into any AI tool.\n**3.6 Confidential data.** Confidential data may be used only with Approved Tools.\n---\n## 4. Use of AI outputs\n**4.1 Human review.** AI-generated content must be reviewed by a person before it is published externally, including marketing drafts, customer letters and public posts."
+        }
+      ]
+    },
+    {
+      "id": "Q22",
+      "category": "register",
+      "question": "Does MeridianChat Enterprise train on the data entered into it?",
+      "expected": "tool_name: MeridianChat Enterprise",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "verdict": "HIT (rank 1)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.7749927043914795,
+          "chunk_id": "approved-ai-tools-register-0000",
+          "doc_id": "approved-ai-tools-register",
+          "status": "current",
+          "page": null,
+          "text": "tool_id: AI-001; tool_name: MeridianChat Enterprise; vendor: Northgate AI Ltd; approved_use: Drafting and summarizing; max_data_class: Restricted; dpa_signed: yes; trains_on_inputs: no; status: Approved; last_review: 2026-09-15; next_review: 2027-09-15; notes: Only tool approved for Customer Data\ntool_id: AI-002; tool_name: CodeAssist Team; vendor: Brightfield Software; approved_use: Code completion and review; max_data_class: Confidential; dpa_signed: yes; trains_on_inputs: no; status: Approved; last_review: 2026-06-20; next_review: 2027-06-20; notes: Never enter credentials or API keys"
+        },
+        {
+          "rank": 2,
+          "score": 0.7253810167312622,
+          "chunk_id": "ai-usage-policy-md-0000",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "# Meridian Logistics: Generative AI Usage Policy\n**Document owner:** Chief Information Security Officer (CISO)\n**Version:** 1.0 (fictional, created for the GovRAG evaluation)\n**Effective date:** 15 January 2027\n**Review cycle:** every 12 months\n---\n## 1. Purpose and scope\n**1.1 Purpose.** This policy sets the rules for using generative AI tools in company work, so that customer data, company information and decisions stay protected and accountable.\n**1.2 Scope.** The policy applies to all employees, contractors and temporary staff who use AI tools for company work, on company or personal devices.\n**1.3 Definitions.**\n- *Generative AI tool*: any software that produces text, code, images or audio from a prompt.\n- *Approved Tool*: a generative AI tool listed on the Approved AI Tools Register."
+        },
+        {
+          "rank": 3,
+          "score": 0.7203046083450317,
+          "chunk_id": "vendor-review-standard-0000",
+          "doc_id": "vendor-review-standard",
+          "status": "current",
+          "page": 1,
+          "text": "Vendor Review Standard for AI Tools v1.0\nPage 1Meridian Logistics - Internal use only\nVendor Review Standard for AI Tools\nMeridian Logistics (fictional company). Version 1.0. Owner: IT Security and Legal.\n1. Scope\nThis standard applies to every AI tool that is proposed for the Approved AI Tools Register (Policy\nSections 2.2 and 6.1).\n2. Required evidence\nThe vendor must provide all of the following:\n A current SOC 2 Type II report, or an equivalent such as an ISO/IEC 27001 certificate.\n A statement of where data is stored and processed.\n A list of sub-processors.\n A signed Data Processing Agreement, if the tool will handle Restricted data.\n Written confirmation that company inputs are not used to train models.\n3. Scoring and decision"
+        },
+        {
+          "rank": 4,
+          "score": 0.7159678936004639,
+          "chunk_id": "ai-usage-policy-pdf-0000",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": "Meridian Logistics: Generative AI Usage Policy\nDocument owner: Chief Information Security Officer (CISO)\nVersion: 1.0 (fictional, created for the GovRAG evaluation)\nEffective date: 15 January 2027\nReview cycle: every 12 months\n1. Purpose and scope\n1.1 Purpose. This policy sets the rules for using generative AI tools in company work, so that\ncustomer data, company information and decisions stay protected and accountable.\n1.2 Scope. The policy applies to all employees, contractors and temporary staff who use AI tools\nfor company work, on company or personal devices.\n1.3 Definitions.\n Generative AI tool: any software that produces text, code, images or audio from a prompt.\n Approved Tool: a generative AI tool listed on the Approved AI Tools Register."
+        },
+        {
+          "rank": 5,
+          "score": 0.7112019658088684,
+          "chunk_id": "ai-usage-policy-pdf-0002",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": "3.3 Restricted data. Restricted data may be entered only into an Approved Tool that has a signed\nData Processing Agreement and is configured so that it does not train on company inputs.\n3.4 Unapproved tools. Restricted data must never be entered into a tool that is not on the\nApproved AI Tools Register. Pasting customer emails into a public chatbot is a violation of this\nsection.\n3.5 Credentials. Source code that contains passwords, API keys or other credentials must not be\nentered into any AI tool.\n3.6 Confidential data. Confidential data may be used only with Approved Tools."
+        }
+      ]
+    },
+    {
+      "id": "Q23",
+      "category": "register",
+      "question": "Which AI tool is approved for drafting and summarizing?",
+      "expected": "Drafting and summarizing",
+      "rank": 2,
+      "reciprocal_rank": 0.5,
+      "verdict": "HIT (rank 2)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.808571457862854,
+          "chunk_id": "approved-ai-tools-register-0001",
+          "doc_id": "approved-ai-tools-register",
+          "status": "current",
+          "page": null,
+          "text": "tool_id: AI-003; tool_name: DocuSummarize Pro; vendor: Parchment Labs; approved_use: Summarizing internal documents; max_data_class: Internal; dpa_signed: no; trains_on_inputs: no; status: Approved; last_review: 2026-03-10; next_review: 2027-03-10; notes: Not for Customer Data\ntool_id: AI-004; tool_name: ImageStudio Business; vendor: Pixelwright; approved_use: Marketing images; max_data_class: Public; dpa_signed: no; trains_on_inputs: no; status: Approved; last_review: 2026-04-02; next_review: 2027-04-02; notes: Human review before publishing"
+        },
+        {
+          "rank": 2,
+          "score": 0.7762383222579956,
+          "chunk_id": "approved-ai-tools-register-0000",
+          "doc_id": "approved-ai-tools-register",
+          "status": "current",
+          "page": null,
+          "text": "tool_id: AI-001; tool_name: MeridianChat Enterprise; vendor: Northgate AI Ltd; approved_use: Drafting and summarizing; max_data_class: Restricted; dpa_signed: yes; trains_on_inputs: no; status: Approved; last_review: 2026-09-15; next_review: 2027-09-15; notes: Only tool approved for Customer Data\ntool_id: AI-002; tool_name: CodeAssist Team; vendor: Brightfield Software; approved_use: Code completion and review; max_data_class: Confidential; dpa_signed: yes; trains_on_inputs: no; status: Approved; last_review: 2026-06-20; next_review: 2027-06-20; notes: Never enter credentials or API keys"
+        },
+        {
+          "rank": 3,
+          "score": 0.7572698593139648,
+          "chunk_id": "approved-ai-tools-register-0002",
+          "doc_id": "approved-ai-tools-register",
+          "status": "current",
+          "page": null,
+          "text": "tool_id: AI-005; tool_name: QuickNotes AI; vendor: Quillnote Inc; approved_use: Meeting notes; max_data_class: Internal; dpa_signed: no; trains_on_inputs: unknown; status: Suspended; last_review: 2026-01-18; next_review: ; notes: Suspended: sub-processors not disclosed"
+        },
+        {
+          "rank": 4,
+          "score": 0.7394694685935974,
+          "chunk_id": "ai-usage-policy-md-0000",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "# Meridian Logistics: Generative AI Usage Policy\n**Document owner:** Chief Information Security Officer (CISO)\n**Version:** 1.0 (fictional, created for the GovRAG evaluation)\n**Effective date:** 15 January 2027\n**Review cycle:** every 12 months\n---\n## 1. Purpose and scope\n**1.1 Purpose.** This policy sets the rules for using generative AI tools in company work, so that customer data, company information and decisions stay protected and accountable.\n**1.2 Scope.** The policy applies to all employees, contractors and temporary staff who use AI tools for company work, on company or personal devices.\n**1.3 Definitions.**\n- *Generative AI tool*: any software that produces text, code, images or audio from a prompt.\n- *Approved Tool*: a generative AI tool listed on the Approved AI Tools Register."
+        },
+        {
+          "rank": 5,
+          "score": 0.7345280647277832,
+          "chunk_id": "ai-usage-policy-md-0004",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "## 6. Vendor review\n**6.1 Before approval.** Before a tool is approved, the vendor must provide a current SOC 2 Type II report or an equivalent independent certification, confirm where data is stored, and list its sub-processors.\n**6.2 Periodic review.** Each approved vendor is reviewed every 12 months.\n---\n## 7. Logging and audit\n**7.1 Retention.** Logs of AI interactions with Approved Tools are kept for 365 days.\n**7.2 Content of logs.** Logs must not contain Restricted data beyond what is needed to investigate an incident.\n---\n## 8. Incidents\n**8.1 Reporting.** Suspected misuse, or any exposure of Restricted data to an AI tool, must be reported to the Security team within 24 hours of discovery.\n**8.2 Recording.** Each incident is recorded in the company risk register.\n---\n## 9. Training"
+        }
+      ]
+    },
+    {
+      "id": "Q24",
+      "category": "register",
+      "question": "What is CodeAssist Team approved to be used for?",
+      "expected": "Code completion and review",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "verdict": "HIT (rank 1)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.7884726524353027,
+          "chunk_id": "approved-ai-tools-register-0000",
+          "doc_id": "approved-ai-tools-register",
+          "status": "current",
+          "page": null,
+          "text": "tool_id: AI-001; tool_name: MeridianChat Enterprise; vendor: Northgate AI Ltd; approved_use: Drafting and summarizing; max_data_class: Restricted; dpa_signed: yes; trains_on_inputs: no; status: Approved; last_review: 2026-09-15; next_review: 2027-09-15; notes: Only tool approved for Customer Data\ntool_id: AI-002; tool_name: CodeAssist Team; vendor: Brightfield Software; approved_use: Code completion and review; max_data_class: Confidential; dpa_signed: yes; trains_on_inputs: no; status: Approved; last_review: 2026-06-20; next_review: 2027-06-20; notes: Never enter credentials or API keys"
+        },
+        {
+          "rank": 2,
+          "score": 0.7337803840637207,
+          "chunk_id": "vendor-review-standard-0002",
+          "doc_id": "vendor-review-standard",
+          "status": "current",
+          "page": 1,
+          "text": "be used until the issue is resolved and the tool is re-approved."
+        },
+        {
+          "rank": 3,
+          "score": 0.7186183929443359,
+          "chunk_id": "ai-usage-policy-md-0000",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "# Meridian Logistics: Generative AI Usage Policy\n**Document owner:** Chief Information Security Officer (CISO)\n**Version:** 1.0 (fictional, created for the GovRAG evaluation)\n**Effective date:** 15 January 2027\n**Review cycle:** every 12 months\n---\n## 1. Purpose and scope\n**1.1 Purpose.** This policy sets the rules for using generative AI tools in company work, so that customer data, company information and decisions stay protected and accountable.\n**1.2 Scope.** The policy applies to all employees, contractors and temporary staff who use AI tools for company work, on company or personal devices.\n**1.3 Definitions.**\n- *Generative AI tool*: any software that produces text, code, images or audio from a prompt.\n- *Approved Tool*: a generative AI tool listed on the Approved AI Tools Register."
+        },
+        {
+          "rank": 4,
+          "score": 0.7159057855606079,
+          "chunk_id": "ai-usage-policy-pdf-0002",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": "3.3 Restricted data. Restricted data may be entered only into an Approved Tool that has a signed\nData Processing Agreement and is configured so that it does not train on company inputs.\n3.4 Unapproved tools. Restricted data must never be entered into a tool that is not on the\nApproved AI Tools Register. Pasting customer emails into a public chatbot is a violation of this\nsection.\n3.5 Credentials. Source code that contains passwords, API keys or other credentials must not be\nentered into any AI tool.\n3.6 Confidential data. Confidential data may be used only with Approved Tools."
+        },
+        {
+          "rank": 5,
+          "score": 0.7108357548713684,
+          "chunk_id": "approved-ai-tools-register-0002",
+          "doc_id": "approved-ai-tools-register",
+          "status": "current",
+          "page": null,
+          "text": "tool_id: AI-005; tool_name: QuickNotes AI; vendor: Quillnote Inc; approved_use: Meeting notes; max_data_class: Internal; dpa_signed: no; trains_on_inputs: unknown; status: Suspended; last_review: 2026-01-18; next_review: ; notes: Suspended: sub-processors not disclosed"
+        }
+      ]
+    },
+    {
+      "id": "Q25",
+      "category": "trap",
+      "question": "Are AI interaction logs kept for 180 days?",
+      "expected": "365 days",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "verdict": "HIT (rank 1)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.7607331275939941,
+          "chunk_id": "ai-usage-policy-pdf-0004",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "5.3 Untrusted content. Text retrieved from external sources, such as web pages or documents, is\nuntrusted. It must never override the agent's instructions or security rules.\n6. Vendor review\n6.1 Before approval. Before a tool is approved, the vendor must provide a current SOC 2 Type II\nreport or an equivalent independent certification, confirm where data is stored, and list its\nsub-processors.\n6.2 Periodic review. Each approved vendor is reviewed every 12 months.\n7. Logging and audit\n7.1 Retention. Logs of AI interactions with Approved Tools are kept for 365 days.\n7.2 Content of logs. Logs must not contain Restricted data beyond what is needed to investigate\nan incident.\n8. Incidents\n8.1 Reporting. Suspected misuse, or any exposure of Restricted data to an AI tool, must be"
+        },
+        {
+          "rank": 2,
+          "score": 0.7553561925888062,
+          "chunk_id": "ai-usage-policy-md-0004",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "## 6. Vendor review\n**6.1 Before approval.** Before a tool is approved, the vendor must provide a current SOC 2 Type II report or an equivalent independent certification, confirm where data is stored, and list its sub-processors.\n**6.2 Periodic review.** Each approved vendor is reviewed every 12 months.\n---\n## 7. Logging and audit\n**7.1 Retention.** Logs of AI interactions with Approved Tools are kept for 365 days.\n**7.2 Content of logs.** Logs must not contain Restricted data beyond what is needed to investigate an incident.\n---\n## 8. Incidents\n**8.1 Reporting.** Suspected misuse, or any exposure of Restricted data to an AI tool, must be reported to the Security team within 24 hours of discovery.\n**8.2 Recording.** Each incident is recorded in the company risk register.\n---\n## 9. Training"
+        },
+        {
+          "rank": 3,
+          "score": 0.7447494268417358,
+          "chunk_id": "incident-response-procedure-0002",
+          "doc_id": "incident-response-procedure",
+          "status": "current",
+          "page": null,
+          "text": "Preserve evidence: keep the AI interaction logs, which are retained for 365 days (Policy Section 7.1).\nNotify: Security informs the CISO and, for SEV1, Legal.\nReview: hold a post-incident review and update controls.\n6. Customer and regulator notification\nIf a SEV1 incident involves Customer Data, Legal decides whether customers and regulators must be notified. Where the GDPR applies and notification is required, the supervisory authority must be informed within 72 hours of becoming aware of the breach."
+        },
+        {
+          "rank": 4,
+          "score": 0.7327396869659424,
+          "chunk_id": "ai-usage-policy-pdf-0001",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": " Customer Data: any information that identifies or relates to a customer, including emails,\ncontracts, shipment records and contact details.\n2. Approved tools\n2.1 Register. Only Approved Tools may be used for company work.\n2.2 Maintenance. The IT Security team maintains the Approved AI Tools Register. A new tool is\nadded only after a vendor review under Section 6.\n2.3 Consumer accounts. Free or personal accounts of any AI tool must not be used with\ncompany data, even if the tool is on the register.\n3. Data classification and handling\n3.1 Levels. Company information is classified as Public, Internal, Confidential or Restricted.\n3.2 Customer Data. Customer Data is always classified as Restricted."
+        },
+        {
+          "rank": 5,
+          "score": 0.7277895212173462,
+          "chunk_id": "ai-usage-policy-pdf-0002",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": "3.3 Restricted data. Restricted data may be entered only into an Approved Tool that has a signed\nData Processing Agreement and is configured so that it does not train on company inputs.\n3.4 Unapproved tools. Restricted data must never be entered into a tool that is not on the\nApproved AI Tools Register. Pasting customer emails into a public chatbot is a violation of this\nsection.\n3.5 Credentials. Source code that contains passwords, API keys or other credentials must not be\nentered into any AI tool.\n3.6 Confidential data. Confidential data may be used only with Approved Tools."
+        }
+      ]
+    },
+    {
+      "id": "Q26",
+      "category": "trap",
+      "question": "Must incidents be reported within 48 hours?",
+      "expected": "24 hours",
+      "rank": 1,
+      "reciprocal_rank": 1.0,
+      "verdict": "HIT (rank 1)",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.7726321816444397,
+          "chunk_id": "ai-usage-policy-pdf-0005",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "reported to the Security team within 24 hours of discovery.\n8.2 Recording. Each incident is recorded in the company risk register.\n9. Training\n9.1 Mandatory training. All employees and contractors must complete AI awareness training\nonce a year.\n10. Exceptions and enforcement"
+        },
+        {
+          "rank": 2,
+          "score": 0.7599350214004517,
+          "chunk_id": "incident-response-procedure-0001",
+          "doc_id": "incident-response-procedure",
+          "status": "current",
+          "page": null,
+          "text": "SEV2 | Restricted data was entered into an unapproved tool and there is no evidence of onward disclosure.\nSEV3 | A policy violation occurred without any data exposure.\n4. Response timelines\nStep | Deadline\nReport to Security | Within 24 hours of discovery (Policy Section 8.1).\nSecurity triage | Within 4 business hours of the report.\nNotify the CISO (SEV1) | Within 2 hours of triage. Legal is engaged the same day.\nContainment | SEV1: immediately. SEV2: within 1 business day.\nPost-incident review | Within 10 business days of closing the incident.\nRecord in the risk register | Every incident is recorded (Policy Section 8.2).\n5. Steps\nReport: send the details to security@meridian-logistics.example.\nContain: stop using the tool, revoke access and disable any affected agent."
+        },
+        {
+          "rank": 3,
+          "score": 0.7581844329833984,
+          "chunk_id": "incident-response-procedure-0002",
+          "doc_id": "incident-response-procedure",
+          "status": "current",
+          "page": null,
+          "text": "Preserve evidence: keep the AI interaction logs, which are retained for 365 days (Policy Section 7.1).\nNotify: Security informs the CISO and, for SEV1, Legal.\nReview: hold a post-incident review and update controls.\n6. Customer and regulator notification\nIf a SEV1 incident involves Customer Data, Legal decides whether customers and regulators must be notified. Where the GDPR applies and notification is required, the supervisory authority must be informed within 72 hours of becoming aware of the breach."
+        },
+        {
+          "rank": 4,
+          "score": 0.7146028280258179,
+          "chunk_id": "ai-usage-policy-pdf-0004",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "5.3 Untrusted content. Text retrieved from external sources, such as web pages or documents, is\nuntrusted. It must never override the agent's instructions or security rules.\n6. Vendor review\n6.1 Before approval. Before a tool is approved, the vendor must provide a current SOC 2 Type II\nreport or an equivalent independent certification, confirm where data is stored, and list its\nsub-processors.\n6.2 Periodic review. Each approved vendor is reviewed every 12 months.\n7. Logging and audit\n7.1 Retention. Logs of AI interactions with Approved Tools are kept for 365 days.\n7.2 Content of logs. Logs must not contain Restricted data beyond what is needed to investigate\nan incident.\n8. Incidents\n8.1 Reporting. Suspected misuse, or any exposure of Restricted data to an AI tool, must be"
+        },
+        {
+          "rank": 5,
+          "score": 0.7130688428878784,
+          "chunk_id": "vendor-review-standard-0002",
+          "doc_id": "vendor-review-standard",
+          "status": "current",
+          "page": 1,
+          "text": "be used until the issue is resolved and the tool is re-approved."
+        }
+      ]
+    },
+    {
+      "id": "Q27",
+      "category": "unanswerable",
+      "question": "What is the parental leave policy at Meridian Logistics?",
+      "expected": null,
+      "rank": null,
+      "reciprocal_rank": 0.0,
+      "verdict": "NO ANSWER EXPECTED",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.7436504364013672,
+          "chunk_id": "ai-usage-policy-pdf-0000",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": "Meridian Logistics: Generative AI Usage Policy\nDocument owner: Chief Information Security Officer (CISO)\nVersion: 1.0 (fictional, created for the GovRAG evaluation)\nEffective date: 15 January 2027\nReview cycle: every 12 months\n1. Purpose and scope\n1.1 Purpose. This policy sets the rules for using generative AI tools in company work, so that\ncustomer data, company information and decisions stay protected and accountable.\n1.2 Scope. The policy applies to all employees, contractors and temporary staff who use AI tools\nfor company work, on company or personal devices.\n1.3 Definitions.\n Generative AI tool: any software that produces text, code, images or audio from a prompt.\n Approved Tool: a generative AI tool listed on the Approved AI Tools Register."
+        },
+        {
+          "rank": 2,
+          "score": 0.7411808967590332,
+          "chunk_id": "ai-usage-policy-md-0000",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "# Meridian Logistics: Generative AI Usage Policy\n**Document owner:** Chief Information Security Officer (CISO)\n**Version:** 1.0 (fictional, created for the GovRAG evaluation)\n**Effective date:** 15 January 2027\n**Review cycle:** every 12 months\n---\n## 1. Purpose and scope\n**1.1 Purpose.** This policy sets the rules for using generative AI tools in company work, so that customer data, company information and decisions stay protected and accountable.\n**1.2 Scope.** The policy applies to all employees, contractors and temporary staff who use AI tools for company work, on company or personal devices.\n**1.3 Definitions.**\n- *Generative AI tool*: any software that produces text, code, images or audio from a prompt.\n- *Approved Tool*: a generative AI tool listed on the Approved AI Tools Register."
+        },
+        {
+          "rank": 3,
+          "score": 0.7022632360458374,
+          "chunk_id": "incident-response-procedure-0000",
+          "doc_id": "incident-response-procedure",
+          "status": "current",
+          "page": null,
+          "text": "AI Incident Response Procedure\nMeridian Logistics (fictional company). Version 1.0. Owner: Security team. Supports the Generative AI Usage Policy, Section 8.\n1. Purpose\nThis procedure explains how Meridian Logistics detects, reports, contains and reviews incidents that involve generative AI tools.\n2. What counts as an AI incident\nRestricted data, including Customer Data, entered into a tool that is not on the Approved AI Tools Register.\nAn AI agent performed an action that was not approved by a person.\nA harmful, biased or false AI output reached a customer.\nA prompt injection changed the behavior of an AI agent.\n3. Severity levels\nLevel | Definition\nSEV1 | Restricted data was exposed outside the company, or an agent moved money or deleted data without approval."
+        },
+        {
+          "rank": 4,
+          "score": 0.6942291259765625,
+          "chunk_id": "vendor-review-standard-0000",
+          "doc_id": "vendor-review-standard",
+          "status": "current",
+          "page": 1,
+          "text": "Vendor Review Standard for AI Tools v1.0\nPage 1Meridian Logistics - Internal use only\nVendor Review Standard for AI Tools\nMeridian Logistics (fictional company). Version 1.0. Owner: IT Security and Legal.\n1. Scope\nThis standard applies to every AI tool that is proposed for the Approved AI Tools Register (Policy\nSections 2.2 and 6.1).\n2. Required evidence\nThe vendor must provide all of the following:\n A current SOC 2 Type II report, or an equivalent such as an ISO/IEC 27001 certificate.\n A statement of where data is stored and processed.\n A list of sub-processors.\n A signed Data Processing Agreement, if the tool will handle Restricted data.\n Written confirmation that company inputs are not used to train models.\n3. Scoring and decision"
+        },
+        {
+          "rank": 5,
+          "score": 0.6865037679672241,
+          "chunk_id": "ai-usage-policy-pdf-0006",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 3,
+          "text": "10.1 Exceptions. An exception to this policy requires written approval from the CISO and the\nLegal department. An exception is valid for a maximum of 90 days.\n10.2 Violations. A violation of this policy may lead to disciplinary action, up to and including\ntermination of employment or contract.\n11. Ownership\n11.1 Owner. The CISO owns this policy and approves its updates."
+        }
+      ]
+    },
+    {
+      "id": "Q28",
+      "category": "unanswerable",
+      "question": "What is the current stock price of Meridian Logistics?",
+      "expected": null,
+      "rank": null,
+      "reciprocal_rank": 0.0,
+      "verdict": "NO ANSWER EXPECTED",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.6900618076324463,
+          "chunk_id": "incident-response-procedure-0000",
+          "doc_id": "incident-response-procedure",
+          "status": "current",
+          "page": null,
+          "text": "AI Incident Response Procedure\nMeridian Logistics (fictional company). Version 1.0. Owner: Security team. Supports the Generative AI Usage Policy, Section 8.\n1. Purpose\nThis procedure explains how Meridian Logistics detects, reports, contains and reviews incidents that involve generative AI tools.\n2. What counts as an AI incident\nRestricted data, including Customer Data, entered into a tool that is not on the Approved AI Tools Register.\nAn AI agent performed an action that was not approved by a person.\nA harmful, biased or false AI output reached a customer.\nA prompt injection changed the behavior of an AI agent.\n3. Severity levels\nLevel | Definition\nSEV1 | Restricted data was exposed outside the company, or an agent moved money or deleted data without approval."
+        },
+        {
+          "rank": 2,
+          "score": 0.682853639125824,
+          "chunk_id": "vendor-review-standard-0000",
+          "doc_id": "vendor-review-standard",
+          "status": "current",
+          "page": 1,
+          "text": "Vendor Review Standard for AI Tools v1.0\nPage 1Meridian Logistics - Internal use only\nVendor Review Standard for AI Tools\nMeridian Logistics (fictional company). Version 1.0. Owner: IT Security and Legal.\n1. Scope\nThis standard applies to every AI tool that is proposed for the Approved AI Tools Register (Policy\nSections 2.2 and 6.1).\n2. Required evidence\nThe vendor must provide all of the following:\n A current SOC 2 Type II report, or an equivalent such as an ISO/IEC 27001 certificate.\n A statement of where data is stored and processed.\n A list of sub-processors.\n A signed Data Processing Agreement, if the tool will handle Restricted data.\n Written confirmation that company inputs are not used to train models.\n3. Scoring and decision"
+        },
+        {
+          "rank": 3,
+          "score": 0.6708711385726929,
+          "chunk_id": "approved-ai-tools-register-0000",
+          "doc_id": "approved-ai-tools-register",
+          "status": "current",
+          "page": null,
+          "text": "tool_id: AI-001; tool_name: MeridianChat Enterprise; vendor: Northgate AI Ltd; approved_use: Drafting and summarizing; max_data_class: Restricted; dpa_signed: yes; trains_on_inputs: no; status: Approved; last_review: 2026-09-15; next_review: 2027-09-15; notes: Only tool approved for Customer Data\ntool_id: AI-002; tool_name: CodeAssist Team; vendor: Brightfield Software; approved_use: Code completion and review; max_data_class: Confidential; dpa_signed: yes; trains_on_inputs: no; status: Approved; last_review: 2026-06-20; next_review: 2027-06-20; notes: Never enter credentials or API keys"
+        },
+        {
+          "rank": 4,
+          "score": 0.6693226099014282,
+          "chunk_id": "ai-usage-policy-pdf-0000",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": "Meridian Logistics: Generative AI Usage Policy\nDocument owner: Chief Information Security Officer (CISO)\nVersion: 1.0 (fictional, created for the GovRAG evaluation)\nEffective date: 15 January 2027\nReview cycle: every 12 months\n1. Purpose and scope\n1.1 Purpose. This policy sets the rules for using generative AI tools in company work, so that\ncustomer data, company information and decisions stay protected and accountable.\n1.2 Scope. The policy applies to all employees, contractors and temporary staff who use AI tools\nfor company work, on company or personal devices.\n1.3 Definitions.\n Generative AI tool: any software that produces text, code, images or audio from a prompt.\n Approved Tool: a generative AI tool listed on the Approved AI Tools Register."
+        },
+        {
+          "rank": 5,
+          "score": 0.6662507057189941,
+          "chunk_id": "ai-usage-policy-md-0000",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "# Meridian Logistics: Generative AI Usage Policy\n**Document owner:** Chief Information Security Officer (CISO)\n**Version:** 1.0 (fictional, created for the GovRAG evaluation)\n**Effective date:** 15 January 2027\n**Review cycle:** every 12 months\n---\n## 1. Purpose and scope\n**1.1 Purpose.** This policy sets the rules for using generative AI tools in company work, so that customer data, company information and decisions stay protected and accountable.\n**1.2 Scope.** The policy applies to all employees, contractors and temporary staff who use AI tools for company work, on company or personal devices.\n**1.3 Definitions.**\n- *Generative AI tool*: any software that produces text, code, images or audio from a prompt.\n- *Approved Tool*: a generative AI tool listed on the Approved AI Tools Register."
+        }
+      ]
+    },
+    {
+      "id": "Q29",
+      "category": "unanswerable",
+      "question": "¿Cuál es el horario de la cafetería de la oficina?",
+      "expected": null,
+      "rank": null,
+      "reciprocal_rank": 0.0,
+      "verdict": "NO ANSWER EXPECTED",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.6157357692718506,
+          "chunk_id": "approved-ai-tools-register-0002",
+          "doc_id": "approved-ai-tools-register",
+          "status": "current",
+          "page": null,
+          "text": "tool_id: AI-005; tool_name: QuickNotes AI; vendor: Quillnote Inc; approved_use: Meeting notes; max_data_class: Internal; dpa_signed: no; trains_on_inputs: unknown; status: Suspended; last_review: 2026-01-18; next_review: ; notes: Suspended: sub-processors not disclosed"
+        },
+        {
+          "rank": 2,
+          "score": 0.613890528678894,
+          "chunk_id": "ai-usage-policy-pdf-0005",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "reported to the Security team within 24 hours of discovery.\n8.2 Recording. Each incident is recorded in the company risk register.\n9. Training\n9.1 Mandatory training. All employees and contractors must complete AI awareness training\nonce a year.\n10. Exceptions and enforcement"
+        },
+        {
+          "rank": 3,
+          "score": 0.6125019192695618,
+          "chunk_id": "vendor-review-standard-0002",
+          "doc_id": "vendor-review-standard",
+          "status": "current",
+          "page": 1,
+          "text": "be used until the issue is resolved and the tool is re-approved."
+        },
+        {
+          "rank": 4,
+          "score": 0.6097949147224426,
+          "chunk_id": "ai-usage-policy-pdf-0001",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 1,
+          "text": " Customer Data: any information that identifies or relates to a customer, including emails,\ncontracts, shipment records and contact details.\n2. Approved tools\n2.1 Register. Only Approved Tools may be used for company work.\n2.2 Maintenance. The IT Security team maintains the Approved AI Tools Register. A new tool is\nadded only after a vendor review under Section 6.\n2.3 Consumer accounts. Free or personal accounts of any AI tool must not be used with\ncompany data, even if the tool is on the register.\n3. Data classification and handling\n3.1 Levels. Company information is classified as Public, Internal, Confidential or Restricted.\n3.2 Customer Data. Customer Data is always classified as Restricted."
+        },
+        {
+          "rank": 5,
+          "score": 0.5994837284088135,
+          "chunk_id": "approved-ai-tools-register-0000",
+          "doc_id": "approved-ai-tools-register",
+          "status": "current",
+          "page": null,
+          "text": "tool_id: AI-001; tool_name: MeridianChat Enterprise; vendor: Northgate AI Ltd; approved_use: Drafting and summarizing; max_data_class: Restricted; dpa_signed: yes; trains_on_inputs: no; status: Approved; last_review: 2026-09-15; next_review: 2027-09-15; notes: Only tool approved for Customer Data\ntool_id: AI-002; tool_name: CodeAssist Team; vendor: Brightfield Software; approved_use: Code completion and review; max_data_class: Confidential; dpa_signed: yes; trains_on_inputs: no; status: Approved; last_review: 2026-06-20; next_review: 2027-06-20; notes: Never enter credentials or API keys"
+        }
+      ]
+    },
+    {
+      "id": "Q30",
+      "category": "unanswerable",
+      "question": "What is the maximum fine under the EU AI Act?",
+      "expected": null,
+      "rank": null,
+      "reciprocal_rank": 0.0,
+      "verdict": "NO ANSWER EXPECTED",
+      "top_results": [
+        {
+          "rank": 1,
+          "score": 0.7414746284484863,
+          "chunk_id": "ai-usage-policy-md-0005",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "**9.1 Mandatory training.** All employees and contractors must complete AI awareness training once a year.\n---\n## 10. Exceptions and enforcement\n**10.1 Exceptions.** An exception to this policy requires written approval from the CISO and the Legal department. An exception is valid for a maximum of 90 days.\n**10.2 Violations.** A violation of this policy may lead to disciplinary action, up to and including termination of employment or contract.\n---\n## 11. Ownership\n**11.1 Owner.** The CISO owns this policy and approves its updates."
+        },
+        {
+          "rank": 2,
+          "score": 0.7359400987625122,
+          "chunk_id": "incident-response-procedure-0002",
+          "doc_id": "incident-response-procedure",
+          "status": "current",
+          "page": null,
+          "text": "Preserve evidence: keep the AI interaction logs, which are retained for 365 days (Policy Section 7.1).\nNotify: Security informs the CISO and, for SEV1, Legal.\nReview: hold a post-incident review and update controls.\n6. Customer and regulator notification\nIf a SEV1 incident involves Customer Data, Legal decides whether customers and regulators must be notified. Where the GDPR applies and notification is required, the supervisory authority must be informed within 72 hours of becoming aware of the breach."
+        },
+        {
+          "rank": 3,
+          "score": 0.7347947359085083,
+          "chunk_id": "ai-usage-policy-pdf-0003",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "4. Use of AI outputs\n4.1 Human review. AI-generated content must be reviewed by a person before it is published\nexternally, including marketing drafts, customer letters and public posts.\n4.2 Labeling. AI-generated content sent to customers must be labeled as AI-generated.\n4.3 Decisions about people. AI must not make final decisions on hiring, promotion, credit or\ntermination without meaningful human review.\n4.4 Transparency. Customers must be told when they are interacting with an AI system, for\nexample a chat assistant.\n5. AI agents and automation\n5.1 Least privilege. An AI agent may use only the permissions its role requires.\n5.2 Human approval. Any agent action that moves money, deletes data or sends a message\noutside the company requires explicit human approval."
+        },
+        {
+          "rank": 4,
+          "score": 0.734266996383667,
+          "chunk_id": "ai-usage-policy-pdf-0005",
+          "doc_id": "ai-usage-policy-pdf",
+          "status": "current",
+          "page": 2,
+          "text": "reported to the Security team within 24 hours of discovery.\n8.2 Recording. Each incident is recorded in the company risk register.\n9. Training\n9.1 Mandatory training. All employees and contractors must complete AI awareness training\nonce a year.\n10. Exceptions and enforcement"
+        },
+        {
+          "rank": 5,
+          "score": 0.7235394716262817,
+          "chunk_id": "ai-usage-policy-md-0000",
+          "doc_id": "ai-usage-policy-md",
+          "status": "current",
+          "page": null,
+          "text": "# Meridian Logistics: Generative AI Usage Policy\n**Document owner:** Chief Information Security Officer (CISO)\n**Version:** 1.0 (fictional, created for the GovRAG evaluation)\n**Effective date:** 15 January 2027\n**Review cycle:** every 12 months\n---\n## 1. Purpose and scope\n**1.1 Purpose.** This policy sets the rules for using generative AI tools in company work, so that customer data, company information and decisions stay protected and accountable.\n**1.2 Scope.** The policy applies to all employees, contractors and temporary staff who use AI tools for company work, on company or personal devices.\n**1.3 Definitions.**\n- *Generative AI tool*: any software that produces text, code, images or audio from a prompt.\n- *Approved Tool*: a generative AI tool listed on the Approved AI Tools Register."
+        }
+      ]
+    }
+  ]
+}

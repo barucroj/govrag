@@ -28,6 +28,11 @@ temp/
 
 # docs data and diagrams
 docs/diagrams/timeline.png
-docs/REPO_STRUCTURE.md 
 data/SOURCES.md
 docs/STATUS.md
+
+# Retrieval evaluation runs: generated daily under evals/<date>/.
+# Only runs named <date>-faseN (for example 2026-12-19-fase1) are versioned.
+evals/*/
+!evals/*-fase*/
+evals/index.html
