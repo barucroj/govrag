@@ -1,0 +1,44 @@
+[
+  {
+    "doc_id": "ai-usage-policy-md",
+    "file": "company/ai-usage-policy.md",
+    "version": "1.0",
+    "status": "current",
+    "source": "Meridian Logistics Generative AI Usage Policy (fictional), Markdown copy"
+  },
+  {
+    "doc_id": "ai-usage-policy-pdf",
+    "file": "company/ai-usage-policy.pdf",
+    "version": "1.0",
+    "status": "current",
+    "source": "Meridian Logistics Generative AI Usage Policy (fictional), PDF copy"
+  },
+  {
+    "doc_id": "incident-response-procedure",
+    "file": "company/incident-response-procedure.docx",
+    "version": "1.0",
+    "status": "current",
+    "source": "Meridian Logistics AI Incident Response Procedure (fictional)"
+  },
+  {
+    "doc_id": "vendor-review-standard",
+    "file": "company/vendor-review-standard.pdf",
+    "version": "1.0",
+    "status": "current",
+    "source": "Meridian Logistics Vendor Review Standard for AI Tools (fictional)"
+  },
+  {
+    "doc_id": "approved-ai-tools-register",
+    "file": "company/approved-ai-tools-register.csv",
+    "version": "unversioned",
+    "status": "current",
+    "source": "Meridian Logistics Approved AI Tools Register (fictional)"
+  },
+  {
+    "doc_id": "ai-faq",
+    "file": "company/ai-faq.html",
+    "version": "2025-11-02",
+    "status": "superseded",
+    "source": "Meridian Logistics Employee FAQ on AI (fictional), superseded by Generative AI Usage Policy v1.0"
+  }
+]
