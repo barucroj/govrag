@@ -6,6 +6,7 @@ from pathlib import Path
 
 VALID_STATUSES = ("current", "superseded")
 REQUIRED_FIELDS = ("doc_id", "file", "version", "status", "source")
+VALID_STRUCTURES = (None, "eu-regulation")
 
 
 @dataclass(frozen=True)
@@ -15,6 +16,7 @@ class DocumentMeta:
     version: str
     status: str  # "current" or "superseded"
     source: str
+    structure: str | None = None  # "eu-regulation" splits by recital and article
 
 
 def load_manifest(path: Path) -> dict[str, DocumentMeta]:
@@ -39,6 +41,11 @@ def load_manifest(path: Path) -> dict[str, DocumentMeta]:
                 f"Manifest entry '{entry['doc_id']}' has status '{entry['status']}'. "
                 f"Valid statuses: {', '.join(VALID_STATUSES)}."
             )
+        if entry.get("structure") not in VALID_STRUCTURES:
+            raise ValueError(
+                f"Manifest entry '{entry['doc_id']}' has an unknown structure "
+                f"'{entry['structure']}'."
+            )
         if entry["doc_id"] in manifest:
             raise ValueError(f"Duplicate doc_id '{entry['doc_id']}' in {path}.")
 
@@ -48,5 +55,6 @@ def load_manifest(path: Path) -> dict[str, DocumentMeta]:
             version=entry["version"],
             status=entry["status"],
             source=entry["source"],
+            structure=entry.get("structure"),
         )
     return manifest

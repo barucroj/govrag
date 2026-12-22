@@ -6,6 +6,7 @@ from pathlib import Path
 from govrag.ingest.clean import normalize_whitespace, remove_repeated_lines
 from govrag.ingest.extract import extract_pages
 from govrag.ingest.manifest import DocumentMeta
+from govrag.ingest.structure import Section, split_eu_regulation
 
 DEFAULT_MAX_CHARS = 800
 
@@ -19,19 +20,30 @@ class Chunk:
     source: str
     page: int | None
     text: str
+    kind: str | None = None  # "recital", "article" or "annex"
+    number: str | None = None
 
 
 def chunk_document(
     path: Path, meta: DocumentMeta, max_chars: int = DEFAULT_MAX_CHARS
 ) -> list[Chunk]:
-    """Extract, clean and chunk one file. Chunks never cross a page boundary."""
+    """Extract, clean and chunk one file.
+
+    Chunks never cross a page boundary, nor a recital or article boundary when the
+    manifest declares the document's structure.
+    """
     if max_chars <= 0:
         raise ValueError(f"max_chars must be greater than 0, got {max_chars}.")
 
     pages = remove_repeated_lines(extract_pages(path))
+    if meta.structure == "eu-regulation":
+        sections = split_eu_regulation(pages)
+    else:
+        sections = [Section(None, None, page.number, page.text) for page in pages]
+
     chunks: list[Chunk] = []
-    for page in pages:
-        for text in _pack_lines(normalize_whitespace(page.text), max_chars):
+    for section in sections:
+        for text in _pack_lines(normalize_whitespace(section.text), max_chars):
             chunks.append(
                 Chunk(
                     chunk_id=f"{meta.doc_id}-{len(chunks):04d}",
@@ -39,8 +51,10 @@ def chunk_document(
                     version=meta.version,
                     status=meta.status,
                     source=meta.source,
-                    page=page.number,
+                    page=section.page,
                     text=text,
+                    kind=section.kind,
+                    number=section.number,
                 )
             )
     if not chunks:
