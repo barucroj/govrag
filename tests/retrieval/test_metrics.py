@@ -8,6 +8,7 @@ from govrag.retrieval.metrics import (
     CaseResult,
     EvalCase,
     load_cases,
+    matches,
     run_case,
     summarize,
 )
@@ -104,3 +105,12 @@ def test_run_case_does_not_rank_unanswerable_questions(tmp_path):
 def test_summarize_rejects_empty_input():
     with pytest.raises(ValueError, match="Cannot summarize zero results"):
         summarize([], top_k=5)
+
+
+def test_matches_ignores_line_breaks():
+    assert matches("before it is published", (), "policy", "before it\nis published")
+
+
+def test_matches_rejects_other_documents():
+    assert matches("365 days", ("ai-usage-policy",), "ai-usage-policy-pdf", "365 days")
+    assert not matches("365 days", ("ai-usage-policy",), "eu-ai-act", "365 days")

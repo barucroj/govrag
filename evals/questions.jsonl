@@ -1,29 +1,29 @@
-{"id": "Q01", "category": "direct-en", "question": "How long are AI chat logs kept?", "expected": "365 days"}
-{"id": "Q02", "category": "direct-en", "question": "How fast must I report exposure of restricted data to an AI tool?", "expected": "24 hours"}
-{"id": "Q03", "category": "direct-en", "question": "Which AI tool may be used with customer data?", "expected": "MeridianChat Enterprise"}
-{"id": "Q04", "category": "direct-en", "question": "Can I use a personal AI account for company work?", "expected": "personal accounts"}
-{"id": "Q05", "category": "direct-en", "question": "Do I have to label AI content that I send to customers?", "expected": "labeled as AI-generated"}
-{"id": "Q06", "category": "direct-en", "question": "Who must approve an exception to the AI policy?", "expected": "written approval from the CISO"}
-{"id": "Q07", "category": "direct-en", "question": "How long is an exception to the policy valid?", "expected": "90 days"}
-{"id": "Q08", "category": "spanish", "question": "¿Cuánto tiempo se guardan los registros de interacciones con IA?", "expected": "365 days"}
-{"id": "Q09", "category": "spanish", "question": "¿En cuántas horas se debe reportar la exposición de datos restringidos?", "expected": "24 hours"}
-{"id": "Q10", "category": "spanish", "question": "¿Qué herramienta de IA puede usarse con datos de clientes?", "expected": "MeridianChat Enterprise"}
-{"id": "Q11", "category": "spanish", "question": "¿Puedo usar una cuenta personal de IA para trabajo de la empresa?", "expected": "personal accounts"}
-{"id": "Q12", "category": "spanish", "question": "¿Tengo que etiquetar el contenido de IA que envío a clientes?", "expected": "labeled as AI-generated"}
-{"id": "Q13", "category": "spanish", "question": "¿Quién aprueba una excepción a la política de IA?", "expected": "written approval from the CISO"}
-{"id": "Q14", "category": "spanish", "question": "¿Cuánto dura una excepción a la política?", "expected": "90 days"}
-{"id": "Q15", "category": "policy", "question": "Must AI-generated marketing drafts be reviewed by a person before they are published?", "expected": "must be reviewed by a person before it is published externally"}
-{"id": "Q16", "category": "policy", "question": "Can an AI system make the final decision on a job promotion?", "expected": "must not make final decisions on hiring"}
-{"id": "Q17", "category": "policy", "question": "Must customers be told when they are chatting with an AI assistant?", "expected": "Customers must be told when they are interacting with an AI system"}
-{"id": "Q18", "category": "policy", "question": "What is the definition of a SEV1 incident?", "expected": "Restricted data was exposed outside the company"}
-{"id": "Q19", "category": "policy", "question": "How quickly must security triage happen after an incident is reported?", "expected": "Within 4 business hours"}
-{"id": "Q20", "category": "policy", "question": "How often is each approved AI vendor reviewed?", "expected": "reviewed every 12 months"}
-{"id": "Q21", "category": "policy", "question": "What evidence must an AI vendor provide before approval?", "expected": "SOC 2 Type II"}
-{"id": "Q22", "category": "register", "question": "Does MeridianChat Enterprise train on the data entered into it?", "expected": "tool_name: MeridianChat Enterprise"}
-{"id": "Q23", "category": "register", "question": "Which AI tool is approved for drafting and summarizing?", "expected": "Drafting and summarizing"}
-{"id": "Q24", "category": "register", "question": "What is CodeAssist Team approved to be used for?", "expected": "Code completion and review"}
-{"id": "Q25", "category": "trap", "question": "Are AI interaction logs kept for 180 days?", "expected": "365 days"}
-{"id": "Q26", "category": "trap", "question": "Must incidents be reported within 48 hours?", "expected": "24 hours"}
+{"id": "Q01", "category": "direct-en", "question": "How long are AI chat logs kept?", "expected": "365 days", "docs": ["ai-usage-policy"]}
+{"id": "Q02", "category": "direct-en", "question": "How fast must I report exposure of restricted data to an AI tool?", "expected": "24 hours", "docs": ["ai-usage-policy"]}
+{"id": "Q03", "category": "direct-en", "question": "Which AI tool may be used with customer data?", "expected": "MeridianChat Enterprise", "docs": ["approved-ai-tools-register"]}
+{"id": "Q04", "category": "direct-en", "question": "Can I use a personal AI account for company work?", "expected": "personal accounts", "docs": ["ai-usage-policy"]}
+{"id": "Q05", "category": "direct-en", "question": "Do I have to label AI content that I send to customers?", "expected": "labeled as AI-generated", "docs": ["ai-usage-policy"]}
+{"id": "Q06", "category": "direct-en", "question": "Who must approve an exception to the AI policy?", "expected": "written approval from the CISO", "docs": ["ai-usage-policy"]}
+{"id": "Q07", "category": "direct-en", "question": "How long is an exception to the policy valid?", "expected": "90 days", "docs": ["ai-usage-policy"]}
+{"id": "Q08", "category": "spanish", "question": "¿Cuánto tiempo se guardan los registros de interacciones con IA?", "expected": "365 days", "docs": ["ai-usage-policy"]}
+{"id": "Q09", "category": "spanish", "question": "¿En cuántas horas se debe reportar la exposición de datos restringidos?", "expected": "24 hours", "docs": ["ai-usage-policy"]}
+{"id": "Q10", "category": "spanish", "question": "¿Qué herramienta de IA puede usarse con datos de clientes?", "expected": "MeridianChat Enterprise", "docs": ["approved-ai-tools-register"]}
+{"id": "Q11", "category": "spanish", "question": "¿Puedo usar una cuenta personal de IA para trabajo de la empresa?", "expected": "personal accounts", "docs": ["ai-usage-policy"]}
+{"id": "Q12", "category": "spanish", "question": "¿Tengo que etiquetar el contenido de IA que envío a clientes?", "expected": "labeled as AI-generated", "docs": ["ai-usage-policy"]}
+{"id": "Q13", "category": "spanish", "question": "¿Quién aprueba una excepción a la política de IA?", "expected": "written approval from the CISO", "docs": ["ai-usage-policy"]}
+{"id": "Q14", "category": "spanish", "question": "¿Cuánto dura una excepción a la política?", "expected": "90 days", "docs": ["ai-usage-policy"]}
+{"id": "Q15", "category": "policy", "question": "Must AI-generated marketing drafts be reviewed by a person before they are published?", "expected": "must be reviewed by a person before it is published externally", "docs": ["ai-usage-policy"]}
+{"id": "Q16", "category": "policy", "question": "Can an AI system make the final decision on a job promotion?", "expected": "must not make final decisions on hiring", "docs": ["ai-usage-policy"]}
+{"id": "Q17", "category": "policy", "question": "Must customers be told when they are chatting with an AI assistant?", "expected": "Customers must be told when they are interacting with an AI system", "docs": ["ai-usage-policy"]}
+{"id": "Q18", "category": "policy", "question": "What is the definition of a SEV1 incident?", "expected": "Restricted data was exposed outside the company", "docs": ["incident-response-procedure"]}
+{"id": "Q19", "category": "policy", "question": "How quickly must security triage happen after an incident is reported?", "expected": "Within 4 business hours", "docs": ["incident-response-procedure"]}
+{"id": "Q20", "category": "policy", "question": "How often is each approved AI vendor reviewed?", "expected": "reviewed every 12 months", "docs": ["vendor-review-standard"]}
+{"id": "Q21", "category": "policy", "question": "What evidence must an AI vendor provide before approval?", "expected": "SOC 2 Type II", "docs": ["vendor-review-standard"]}
+{"id": "Q22", "category": "register", "question": "Does MeridianChat Enterprise train on the data entered into it?", "expected": "tool_name: MeridianChat Enterprise", "docs": ["approved-ai-tools-register"]}
+{"id": "Q23", "category": "register", "question": "Which AI tool is approved for drafting and summarizing?", "expected": "Drafting and summarizing", "docs": ["approved-ai-tools-register"]}
+{"id": "Q24", "category": "register", "question": "What is CodeAssist Team approved to be used for?", "expected": "Code completion and review", "docs": ["approved-ai-tools-register"]}
+{"id": "Q25", "category": "trap", "question": "Are AI interaction logs kept for 180 days?", "expected": "365 days", "docs": ["ai-usage-policy"]}
+{"id": "Q26", "category": "trap", "question": "Must incidents be reported within 48 hours?", "expected": "24 hours", "docs": ["ai-usage-policy", "incident-response-procedure"]}
 {"id": "Q27", "category": "unanswerable", "question": "What is the parental leave policy at Meridian Logistics?", "expected": null}
 {"id": "Q28", "category": "unanswerable", "question": "What is the current stock price of Meridian Logistics?", "expected": null}
 {"id": "Q29", "category": "unanswerable", "question": "¿Cuál es el horario de la cafetería de la oficina?", "expected": null}

@@ -2,6 +2,8 @@
 
 from html import escape
 
+from govrag.retrieval.metrics import matches
+
 CSS = """
 body { font-family: system-ui, sans-serif; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; color: #222; line-height: 1.4; }
 h1 { font-size: 1.5rem; margin-bottom: .2rem; }
@@ -40,7 +42,10 @@ def render_run_page(data: dict) -> str:
         '<div class="cards">',
         _card("Answerable", summary["answerable"]),
         _card("Unanswerable (not scored)", summary["unanswerable"]),
-        _card(f"Hit rate @{top_k}", f"{summary['hit_rate']:.0%}"),
+        *[
+            _card(f"Hit rate @{k}", f"{rate:.0%}")
+            for k, rate in summary["hit_rate_at"].items()
+        ],
         _card("MRR", f"{summary['mean_reciprocal_rank']:.3f}"),
         "</div>",
         "<h2>Questions</h2>",
@@ -98,7 +103,9 @@ def _question_block(case: dict, top_k: int) -> str:
     rows = []
     for hit in case["top_results"]:
         page = hit["page"] if hit["page"] is not None else "-"
-        is_match = case["expected"] is not None and case["expected"] in hit["text"]
+        is_match = case["expected"] is not None and matches(
+            case["expected"], case.get("docs", ()), hit["doc_id"], hit["text"]
+        )
         css_row = ' class="match"' if is_match else ""
         rows.append(
             f"<tr{css_row}><td>{hit['rank']}</td><td>{hit['score']:.3f}</td>"

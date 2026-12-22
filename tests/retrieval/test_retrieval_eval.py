@@ -14,7 +14,7 @@ import pytest
 
 from govrag.config import EMBEDDING_DIM, EMBEDDING_MODEL
 from govrag.retrieval.index import build_corpus_index
-from govrag.retrieval.metrics import load_cases, run_case, summarize
+from govrag.retrieval.metrics import load_cases, matches, run_case, summarize
 from govrag.retrieval.report import RunInfo, write_run
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -66,7 +66,8 @@ def test_every_expected_text_exists_in_a_current_chunk(corpus_index):
         for case in cases
         if case.expected is not None
         and not any(
-            case.expected in chunk.text and chunk.status == "current"
+            matches(case.expected, case.docs, chunk.doc_id, chunk.text)
+            and chunk.status == "current"
             for chunk in corpus_index.chunks
         )
     ]
