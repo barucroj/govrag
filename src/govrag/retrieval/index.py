@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-from govrag.config import EMBEDDING_DIM, EMBEDDING_MODEL
+from govrag.config import EMBEDDING_DIM, EMBEDDING_MODEL, RECITAL_WEIGHT
 from govrag.ingest.chunk import Chunk, chunk_document
 from govrag.ingest.manifest import VALID_STATUSES, load_manifest
 from govrag.retrieval.embed import embed_texts
@@ -127,7 +127,8 @@ def search(
         )
 
     query = embedder([question])[0]
-    scores = index.vectors @ query
+    weights = [RECITAL_WEIGHT if c.kind == "recital" else 1.0 for c in index.chunks]
+    scores = (index.vectors @ query) * np.array(weights, dtype=np.float32)
 
     candidates = [
         row

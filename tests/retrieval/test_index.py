@@ -1,6 +1,7 @@
 """Unit tests for the local vector index. They use a fake embedder, so Ollama is not needed."""
 
 import json
+from dataclasses import replace
 
 import numpy as np
 import pytest
@@ -10,6 +11,7 @@ from govrag.retrieval.embed import embed_texts
 from govrag.retrieval.index import build_index, load_index, search
 from tests.retrieval.fakes import axis_embedder as _axis_embedder
 from tests.retrieval.fakes import built_index as _built_index
+from tests.retrieval.fakes import make_chunk
 
 
 def test_build_and_load_round_trip(tmp_path):
@@ -108,3 +110,15 @@ def test_embed_texts_returns_unit_length_rows(monkeypatch):
 
     assert vectors.shape == (2, EMBEDDING_DIM)
     np.testing.assert_allclose(np.linalg.norm(vectors, axis=1), 1.0, rtol=1e-6)
+
+
+def test_search_ranks_an_article_above_an_equally_similar_recital(tmp_path):
+    chunks = [
+        replace(make_chunk("act-0000", "logs kept 365 days"), kind="recital"),
+        replace(make_chunk("act-0001", "logs kept 365 days"), kind="article"),
+    ]
+    index = build_index(chunks, tmp_path, embedder=_axis_embedder)
+
+    hits = search(index, "logs kept 365 days", embedder=_axis_embedder)
+
+    assert [hit.chunk.kind for hit in hits] == ["article", "recital"]
