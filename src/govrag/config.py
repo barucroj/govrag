@@ -1,5 +1,8 @@
 """Project-wide configuration constants."""
 
+# Ollama model that writes the answers.
+GENERATION_MODEL = "qwen3.5:4b"
+
 # Ollama model used to embed chunks and queries.
 EMBEDDING_MODEL = "embeddinggemma-2"
 
