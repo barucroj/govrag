@@ -18,11 +18,14 @@ GovRAG/
 │   ├── SOURCES.md              # where every document came from
 │   ├── raw/                    # originals, never edited
 │   │   ├── company/            # fictional company documents (tracked in git)
+│   │   ├── reference/          # background reading written for the project (tracked)
 │   │   └── regulation/         # public texts you download (not tracked)
 │   ├── processed/              # clean text with metadata (generated, not tracked)
 │   └── index/                  # vectors (generated, not tracked)
 ├── evals/
-│   ├── questions.jsonl         # the evaluation questions (tracked)
+│   ├── *questions.jsonl        # the evaluation questions, one file per group (tracked)
+│   ├── retrieval_explorer.ipynb # search step by step, with your own questions
+│   ├── phase1_walkthrough.ipynb # the whole Phase 1 path, from a file to a cited answer
 │   ├── index.html              # list of daily runs (generated, not tracked)
 │   ├── 2026-12-19/             # daily run (generated, not tracked)
 │   └── 2026-12-19-fase1/       # evaluation run (generated, not tracked)
