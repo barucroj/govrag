@@ -1,17 +1,10 @@
 [
   {
-    "doc_id": "ai-usage-policy-md",
-    "file": "company/ai-usage-policy.md",
-    "version": "1.0",
-    "status": "current",
-    "source": "Meridian Logistics Generative AI Usage Policy (fictional), Markdown copy"
-  },
-  {
     "doc_id": "ai-usage-policy-pdf",
     "file": "company/ai-usage-policy.pdf",
     "version": "1.0",
     "status": "current",
-    "source": "Meridian Logistics Generative AI Usage Policy (fictional), PDF copy"
+    "source": "Meridian Logistics Generative AI Usage Policy (fictional)"
   },
   {
     "doc_id": "incident-response-procedure",
@@ -40,5 +33,42 @@
     "version": "2025-11-02",
     "status": "superseded",
     "source": "Meridian Logistics Employee FAQ on AI (fictional), superseded by Generative AI Usage Policy v1.0"
+  },
+  {
+    "doc_id": "personal-data-standard",
+    "file": "company/personal-data-standard.md",
+    "version": "1.0",
+    "status": "current",
+    "source": "Meridian Logistics Personal Data Protection Standard (fictional)"
+  },
+  {
+    "doc_id": "eu-ai-act",
+    "file": "regulation/eu-ai-act-2024-1689.pdf",
+    "version": "2024/1689",
+    "status": "current",
+    "source": "EU AI Act, Regulation (EU) 2024/1689, original Official Journal text without later amendments",
+    "structure": "eu-regulation"
+  },
+  {
+    "doc_id": "nist-ai-rmf",
+    "file": "regulation/nist-ai-100-1-ai-rmf.pdf",
+    "version": "1.0",
+    "status": "current",
+    "source": "NIST AI Risk Management Framework (NIST AI 100-1)"
+  },
+  {
+    "doc_id": "owasp-llm-top10",
+    "file": "regulation/owasp-top10-llm-2025.pdf",
+    "version": "2025",
+    "status": "current",
+    "source": "OWASP Top 10 for LLM Applications"
+  },
+  {
+    "doc_id": "eu-gdpr",
+    "file": "regulation/eu-gdpr-2016-679.pdf",
+    "version": "2016/679",
+    "status": "current",
+    "source": "GDPR, Regulation (EU) 2016/679, original Official Journal text",
+    "structure": "eu-regulation"
   }
 ]

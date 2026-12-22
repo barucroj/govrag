@@ -1,0 +1,11 @@
+{"id": "R01", "category": "regulation", "question": "What is the maximum fine for using a prohibited AI practice under the EU AI Act?", "expected": "35 000 000", "docs": ["eu-ai-act"]}
+{"id": "R02", "category": "regulation", "question": "¿Cuál es la multa máxima por una práctica de IA prohibida según el AI Act?", "expected": "35 000 000", "docs": ["eu-ai-act"]}
+{"id": "R03", "category": "regulation", "question": "Which AI practices does the EU AI Act prohibit regarding social scoring?", "expected": "social score", "docs": ["eu-ai-act"]}
+{"id": "R04", "category": "regulation", "question": "How long must providers keep the technical documentation of a high-risk AI system?", "expected": "10 years after", "docs": ["eu-ai-act"]}
+{"id": "R05", "category": "regulation", "question": "Within how many days must a serious incident be reported under the EU AI Act?", "expected": "not later than 15 days", "docs": ["eu-ai-act"]}
+{"id": "R06", "category": "regulation", "question": "What must deployers of emotion recognition systems tell people?", "expected": "emotion recognition system or a biometric categorisation system shall inform", "docs": ["eu-ai-act"]}
+{"id": "R07", "category": "regulation", "question": "What are the four functions of the NIST AI RMF Core?", "expected": "GOVERN, MAP, MEASURE", "docs": ["nist-ai-rmf"]}
+{"id": "R08", "category": "regulation", "question": "What characteristics make an AI system trustworthy according to NIST?", "expected": "valid and reliable, safe, secure and resilient", "docs": ["nist-ai-rmf"]}
+{"id": "R09", "category": "regulation", "question": "What is prompt injection?", "expected": "A Prompt Injection Vulnerability occurs when", "docs": ["owasp-llm-top10"]}
+{"id": "R10", "category": "regulation", "question": "What is excessive agency in an LLM application?", "expected": "Excessive Agency is the vulnerability that enables damaging actions", "docs": ["owasp-llm-top10"]}
+{"id": "R11", "category": "regulation", "question": "How can system prompt leakage be a risk?", "expected": "system prompt leakage", "docs": ["owasp-llm-top10"]}

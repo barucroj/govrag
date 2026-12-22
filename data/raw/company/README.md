@@ -2,7 +2,7 @@
 
 This folder holds the documents of **Meridian Logistics**, a fictional company created for GovRAG. The files are not in the remote repository. Only this README is tracked, as a template of what must be here.
 
-Place these six files in this folder before running the Phase 1 pipeline. The file names must match exactly.
+Place these seven files in this folder before running the Phase 1 pipeline. The file names must match exactly.
 
 | File | Format | Contents | Why it is in the corpus |
 |---|---|---|---|
@@ -12,6 +12,7 @@ Place these six files in this folder before running the Phase 1 pipeline. The fi
 | `vendor-review-standard.pdf` | PDF | How AI vendors are scored and what evidence they provide | Second PDF with a different layout |
 | `approved-ai-tools-register.csv` | CSV | One row per tool, see the columns below | Structured data: answers such as "is tool X approved for customer data?" |
 | `ai-faq.html` | HTML | Old employee FAQ. Marked `superseded` in a `doc-status` meta tag. Has navigation, cookie banner and numbers that conflict with the policy | Tests boilerplate removal and that superseded documents lose to current ones |
+| `personal-data-standard.md` | Markdown | Personal data standard that applies the GDPR | Questions that cross company rules with regulation |
 
 ## CSV columns
 
