@@ -1,6 +1,7 @@
 """Extract plain text from PDF, DOCX, HTML, CSV and Markdown files."""
 
 import csv
+import logging
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -11,6 +12,11 @@ from docx.oxml.ns import qn
 from docx.table import Table
 from docx.text.paragraph import Paragraph
 from pypdf import PdfReader
+
+logger = logging.getLogger(__name__)
+
+# A PDF page with fewer characters than this is reported: it may have lost text.
+MIN_PAGE_CHARS = 50
 
 
 @dataclass(frozen=True)
@@ -40,7 +46,20 @@ def extract_pages(path: Path) -> list[Page]:
             f"No text could be extracted from {path}. If it is a scanned PDF, "
             "it needs OCR, which this project does not support yet."
         )
+
+    thin = thin_pages(pages)
+    if thin:
+        logger.warning("%s: little or no text on page(s) %s", path.name, thin)
     return pages
+
+
+def thin_pages(pages: list[Page], min_chars: int = MIN_PAGE_CHARS) -> list[int]:
+    """Return the numbers of the pages whose text is shorter than `min_chars`."""
+    return [
+        page.number
+        for page in pages
+        if page.number is not None and len(page.text.strip()) < min_chars
+    ]
 
 
 def _extract_pdf(path: Path) -> list[Page]:
