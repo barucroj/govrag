@@ -9,21 +9,28 @@ from govrag.ingest.extract import Page
 # Lines longer than this are body text, never headers or footers.
 MAX_BOILERPLATE_LINE_LENGTH = 120
 
+# Headers and footers sit within this many lines of the top or bottom of a page.
+EDGE_LINES = 4
+
 
 def remove_repeated_lines(pages: list[Page]) -> list[Page]:
     """Drop lines that repeat on many pages, such as running headers and footers.
 
     Digits are ignored when comparing lines, so "Page 1 ..." and "Page 2 ..." match.
-    A line is removed when it appears on at least half of the pages (and at least
-    two of them). Documents with fewer than two pages are returned unchanged.
+    A line is removed when it appears on at least a third of the pages (and at least
+    two of them). Only the edges of each page are considered, so headings in the
+    body such as "Article 6" are kept even when every page has one. A third, not half, because
+    odd and even pages often have different headers. Documents with fewer than two pages are returned unchanged.
     """
     if len(pages) < 2:
         return pages
 
-    threshold = max(2, math.ceil(len(pages) / 2))
+    threshold = max(2, math.ceil(len(pages) / 3))
     pages_containing: dict[str, int] = {}
     for page in pages:
-        for key in {_line_key(line) for line in _lines(page.text)}:
+        lines = _lines(page.text)
+        edges = lines[:EDGE_LINES] + lines[-EDGE_LINES:]
+        for key in {_line_key(line) for line in edges}:
             if key:
                 pages_containing[key] = pages_containing.get(key, 0) + 1
 
