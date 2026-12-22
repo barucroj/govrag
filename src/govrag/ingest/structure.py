@@ -1,4 +1,4 @@
-"""Split an EU regulation into recitals, articles and annexes."""
+"""Split documents at their own boundaries: articles, numbered sections and clauses."""
 
 import re
 from dataclasses import dataclass
@@ -10,13 +10,15 @@ _ARTICLES_START = re.compile(r"^HAVE ADOPTED THIS REGULATION:?$")
 _RECITAL = re.compile(r"^\((\d+)\)(\s|$)")
 _ARTICLE = re.compile(r"^Article (\d+)$")
 _ANNEX = re.compile(r"^ANNEX ([IVXL]+)$")
+_NUMBERED_SECTION = re.compile(r"^(?:#+ )?(\d+)\. \S")
+_NUMBERED_CLAUSE = re.compile(r"^(?:\*\*)?(\d+)\.(\d+) \S")
 
 
 @dataclass(frozen=True)
 class Section:
-    """The part of one recital, article or annex that sits on one page."""
+    """The part of one unit, such as an article or a clause, that sits on one page."""
 
-    kind: str | None  # "recital", "article", "annex", or None for other text
+    kind: str | None  # "recital", "article", "annex", "section", "clause" or None
     number: str | None
     page: int | None
     text: str
@@ -64,6 +66,41 @@ def split_eu_regulation(pages: list[Page]) -> list[Section]:
     return sections
 
 
+def split_numbered_clauses(pages: list[Page]) -> list[Section]:
+    """Cut a document at its numbered sections ("7. Logging") and clauses ("7.1 Retention").
+
+    Each clause starts with the title of its section, which says what it is about.
+    Numbers must follow in order, so a figure at the start of a line is not a new clause.
+    """
+    sections: list[Section] = []
+    kind: str | None = None
+    number: str | None = None
+    title = ""
+    section, clause = 0, 0
+
+    for page in pages:
+        lines: list[str] = []
+        for raw_line in page.text.splitlines():
+            line = raw_line.strip()
+            if line == "---":
+                continue
+            found = _NUMBERED_SECTION.match(line)
+            if found and int(found[1]) == section + 1:
+                _close(sections, kind, number, page.number, lines)
+                section, clause, title = section + 1, 0, line
+                kind, number, lines = "section", found[1], [line]
+                continue
+            found = _NUMBERED_CLAUSE.match(line)
+            if found and (int(found[1]), int(found[2])) == (section, clause + 1):
+                _close(sections, kind, number, page.number, lines)
+                clause += 1
+                kind, number, lines = "clause", f"{section}.{clause}", [title]
+            lines.append(line)
+        _close(sections, kind, number, page.number, lines)
+    # A section title with nothing under it is already part of its clauses.
+    return [s for s in sections if s.kind != "section" or "\n" in s.text]
+
+
 def _close(
     sections: list[Section],
     kind: str | None,
@@ -74,3 +111,9 @@ def _close(
     text = "\n".join(lines).strip()
     if text:
         sections.append(Section(kind=kind, number=number, page=page, text=text))
+
+
+SPLITTERS = {
+    "eu-regulation": split_eu_regulation,
+    "numbered-clauses": split_numbered_clauses,
+}

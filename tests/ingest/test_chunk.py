@@ -1,6 +1,7 @@
 """Tests for chunking documents with citation metadata."""
 
 import json
+from dataclasses import replace
 
 import pytest
 
@@ -153,3 +154,26 @@ def test_manifest_rejects_duplicate_doc_ids(tmp_path):
 
     with pytest.raises(ValueError, match="Duplicate doc_id 'policy'"):
         load_manifest(manifest_path)
+
+
+def test_every_chunk_of_an_article_carries_its_title(monkeypatch, tmp_path):
+    from govrag.ingest import chunk as chunk_module
+    from govrag.ingest.extract import Page
+
+    pages = [
+        Page(1, "HAVE ADOPTED THIS REGULATION:\nArticle 1\nFines on banks\n1. First."),
+        Page(2, "2. Up to EUR 100.\nArticle 2\nScope\nAll."),
+    ]
+    monkeypatch.setattr(chunk_module, "extract_pages", lambda _path: pages)
+    # These pages are so short that their headings look like running headers.
+    monkeypatch.setattr(chunk_module, "remove_repeated_lines", lambda pages: pages)
+
+    chunks = chunk_document(
+        tmp_path / "law.pdf", replace(_meta(), structure="eu-regulation")
+    )
+
+    assert [(c.number, c.text) for c in chunks if c.kind == "article"] == [
+        ("1", "Article 1\nFines on banks\n1. First."),
+        ("1", "Article 1\nFines on banks\n2. Up to EUR 100."),
+        ("2", "Article 2\nScope\nAll."),
+    ]

@@ -4,9 +4,10 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
+from govrag.ingest.structure import SPLITTERS
+
 VALID_STATUSES = ("current", "superseded")
 REQUIRED_FIELDS = ("doc_id", "file", "version", "status", "source")
-VALID_STRUCTURES = (None, "eu-regulation")
 
 
 @dataclass(frozen=True)
@@ -16,7 +17,7 @@ class DocumentMeta:
     version: str
     status: str  # "current" or "superseded"
     source: str
-    structure: str | None = None  # "eu-regulation" splits by recital and article
+    structure: str | None = None  # a key of SPLITTERS; None = fixed size
 
 
 def load_manifest(path: Path) -> dict[str, DocumentMeta]:
@@ -41,7 +42,7 @@ def load_manifest(path: Path) -> dict[str, DocumentMeta]:
                 f"Manifest entry '{entry['doc_id']}' has status '{entry['status']}'. "
                 f"Valid statuses: {', '.join(VALID_STATUSES)}."
             )
-        if entry.get("structure") not in VALID_STRUCTURES:
+        if entry.get("structure") not in (None, *SPLITTERS):
             raise ValueError(
                 f"Manifest entry '{entry['doc_id']}' has an unknown structure "
                 f"'{entry['structure']}'."
