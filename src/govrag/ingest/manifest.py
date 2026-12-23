@@ -4,6 +4,8 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
+from govrag.ingest.structure import SPLITTERS
+
 VALID_STATUSES = ("current", "superseded")
 REQUIRED_FIELDS = ("doc_id", "file", "version", "status", "source")
 
@@ -15,6 +17,7 @@ class DocumentMeta:
     version: str
     status: str  # "current" or "superseded"
     source: str
+    structure: str | None = None  # a key of SPLITTERS; None = fixed size
 
 
 def load_manifest(path: Path) -> dict[str, DocumentMeta]:
@@ -39,6 +42,11 @@ def load_manifest(path: Path) -> dict[str, DocumentMeta]:
                 f"Manifest entry '{entry['doc_id']}' has status '{entry['status']}'. "
                 f"Valid statuses: {', '.join(VALID_STATUSES)}."
             )
+        if entry.get("structure") not in (None, *SPLITTERS):
+            raise ValueError(
+                f"Manifest entry '{entry['doc_id']}' has an unknown structure "
+                f"'{entry['structure']}'."
+            )
         if entry["doc_id"] in manifest:
             raise ValueError(f"Duplicate doc_id '{entry['doc_id']}' in {path}.")
 
@@ -48,5 +56,6 @@ def load_manifest(path: Path) -> dict[str, DocumentMeta]:
             version=entry["version"],
             status=entry["status"],
             source=entry["source"],
+            structure=entry.get("structure"),
         )
     return manifest

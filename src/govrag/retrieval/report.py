@@ -12,7 +12,9 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from govrag.retrieval.html_report import render_evals_index, render_run_page
-from govrag.retrieval.metrics import CaseResult, Summary
+from govrag.retrieval.metrics import CaseResult, Summary, matches, summarize
+
+REPORTED_KS = (3, 5, 10)
 
 
 @dataclass(frozen=True)
@@ -102,9 +104,10 @@ def _question_markdown(result: CaseResult, top_k: int) -> str:
     for position, hit in enumerate(result.hits[:top_k], start=1):
         chunk = hit.chunk
         page = chunk.page if chunk.page is not None else "-"
-        contains = (
-            "yes" if case.expected is not None and case.expected in chunk.text else ""
+        is_match = case.expected is not None and matches(
+            case.expected, case.docs, chunk.doc_id, chunk.text
         )
+        contains = "yes" if is_match else ""
         text = _flat(chunk.text).replace("|", "\\|")
         lines.append(
             f"| {position} | {hit.score:.3f} | {chunk.status} | {chunk.doc_id} | "
@@ -125,6 +128,9 @@ def _as_json(
             "unanswerable": summary.unanswerable,
             "hit_rate": summary.hit_rate,
             "mean_reciprocal_rank": summary.mean_reciprocal_rank,
+            "hit_rate_at": {
+                str(k): summarize(results, top_k=k).hit_rate for k in REPORTED_KS
+            },
         },
         "cases": [
             {
@@ -132,6 +138,7 @@ def _as_json(
                 "category": result.case.category,
                 "question": result.case.question,
                 "expected": result.case.expected,
+                "docs": list(result.case.docs),
                 "rank": result.rank,
                 "reciprocal_rank": result.reciprocal_rank,
                 "verdict": verdict(result, top_k),

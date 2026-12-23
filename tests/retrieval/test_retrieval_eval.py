@@ -1,4 +1,4 @@
-"""Run the 30 retrieval evaluation questions against the real corpus and save the results.
+"""Run the retrieval evaluation questions against the real corpus and save the results.
 
 Each run writes evals/<YYYY-MM-DD>/ (index.html, results.json, one Markdown file per
 question) and rebuilds evals/index.html. Running again on the same day replaces that
@@ -9,32 +9,38 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
-import ollama
 import pytest
 
 from govrag.config import EMBEDDING_DIM, EMBEDDING_MODEL
-from govrag.retrieval.index import build_corpus_index
-from govrag.retrieval.metrics import load_cases, run_case, summarize
+from govrag.retrieval.metrics import load_cases, matches, run_case, summarize
 from govrag.retrieval.report import RunInfo, write_run
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-MANIFEST = REPO_ROOT / "data" / "documents.json"
-RAW_DIR = REPO_ROOT / "data" / "raw"
 EVAL_FILE = REPO_ROOT / "evals" / "questions.jsonl"
 EVALS_DIR = REPO_ROOT / "evals"
 TEST_NAME = "tests/test_retrieval_eval.py::test_run_evaluation_and_save_report"
 TOP_K = 5
 
+# Lowest acceptable hit rate at TOP_K for each question file.
+MIN_HIT_RATE = {
+    "questions": 0.9,
+    "regulation_questions": 0.9,
+    "privacy_questions": 0.8,
+}
 
-@pytest.fixture(scope="module")
-def corpus_index(tmp_path_factory):
-    try:
-        ollama.embed(model=EMBEDDING_MODEL, input="ping")
-    except ConnectionError:
-        pytest.skip("Ollama is not running; start it to run the retrieval evaluation.")
-    if not (RAW_DIR / "company" / "ai-faq.html").exists():
-        pytest.skip("Company documents are not present in data/raw/company/.")
-    return build_corpus_index(MANIFEST, RAW_DIR, tmp_path_factory.mktemp("eval-index"))
+
+def _all_cases():
+    return [c for name in MIN_HIT_RATE for c in load_cases(EVALS_DIR / f"{name}.jsonl")]
+
+
+@pytest.mark.parametrize(("name", "minimum"), MIN_HIT_RATE.items())
+def test_hit_rate_does_not_regress(corpus_index, name, minimum):
+    cases = load_cases(EVALS_DIR / f"{name}.jsonl")
+    results = [run_case(corpus_index, case) for case in cases]
+    rates = {k: summarize(results, top_k=k).hit_rate for k in (3, 5, 10)}
+    print(f"\n{name}: " + "  ".join(f"@{k} {rate:.1%}" for k, rate in rates.items()))
+
+    assert rates[TOP_K] >= minimum
 
 
 def _git_commit() -> str:
@@ -60,25 +66,26 @@ def test_question_set_has_30_cases_with_unique_ids():
 
 
 def test_every_expected_text_exists_in_a_current_chunk(corpus_index):
-    cases = load_cases(EVAL_FILE)
+    cases = _all_cases()
     missing = [
         case.case_id
         for case in cases
         if case.expected is not None
         and not any(
-            case.expected in chunk.text and chunk.status == "current"
+            matches(case.expected, case.docs, chunk.doc_id, chunk.text)
+            and chunk.status == "current"
             for chunk in corpus_index.chunks
         )
     ]
 
     assert not missing, (
         f"Expected text not found in any current chunk for: {missing}. "
-        "Fix the expected text in evals/questions.jsonl or the chunking."
+        "Fix the expected text in the question files or the chunking."
     )
 
 
 def test_run_evaluation_and_save_report(corpus_index):
-    cases = load_cases(EVAL_FILE)
+    cases = _all_cases()
     results = [run_case(corpus_index, case) for case in cases]
     summary = summarize(results, top_k=TOP_K)
     now = datetime.now().astimezone()
@@ -94,7 +101,7 @@ def test_run_evaluation_and_save_report(corpus_index):
 
     run_dir = write_run(results, summary, EVALS_DIR, info, top_k=TOP_K)
 
-    assert len(list(run_dir.glob("Q*.md"))) == 30
+    assert len(list(run_dir.glob("[QRP]*.md"))) == len(cases)
     assert (run_dir / "index.html").exists()
     assert (run_dir / "results.json").exists()
     assert (EVALS_DIR / "index.html").exists()

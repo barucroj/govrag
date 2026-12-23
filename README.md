@@ -63,12 +63,21 @@ ollama pull qwen3.5:4b
 ollama pull embeddinggemma-2
 ```
 
-> Full run instructions will land as each phase ships.
+Place the source documents listed in [`data/documents.json`](data/documents.json) under `data/raw/` (most are not in the repository), then build the index and ask:
+
+```bash
+uv run python -m govrag.retrieval.index
+uv run govrag "How long are AI chat logs kept?"
+```
+
+The answer comes with its source document, page and clause, or GovRAG says that it cannot answer. To explore the search step by step, open `evals/retrieval_explorer.ipynb`.
+
+Tests: `uv run pytest`. Full answer evaluation with the local model (about three minutes): `uv run pytest -m slow`.
 
 ## Roadmap
 
 - [x] Phase 0: Foundations (repo, environment, policy corpus)
-- [ ] Phase 1: Baseline RAG with citations (CLI)
+- [x] Phase 1: Baseline RAG with citations (CLI)
 - [ ] Phase 2: Evals before features
 - [ ] Phase 3: MCP microservices
 - [ ] Phase 4: Agent and model gateway

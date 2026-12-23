@@ -3,7 +3,7 @@
 import docx
 import pytest
 
-from govrag.ingest.extract import extract_pages
+from govrag.ingest.extract import Page, extract_pages, thin_pages
 
 
 def test_markdown_is_read_as_is(tmp_path):
@@ -93,3 +93,9 @@ def test_empty_file_raises_clear_error(tmp_path):
 
     with pytest.raises(ValueError, match="No text could be extracted from"):
         extract_pages(path)
+
+
+def test_thin_pages_reports_only_numbered_pages_with_little_text():
+    pages = [Page(1, "x" * 80), Page(2, "  "), Page(None, "")]
+
+    assert thin_pages(pages) == [2]

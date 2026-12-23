@@ -15,6 +15,7 @@ class EvalCase:
         str | None
     )  # text that must appear in the correct chunk; None = no answer in corpus
     category: str = ""
+    docs: tuple[str, ...] = ()  # doc_id prefixes that count as correct; empty = any
 
 
 @dataclass(frozen=True)
@@ -37,6 +38,16 @@ class Summary:
     top_k: int
 
 
+def matches(expected: str, docs: tuple[str, ...], doc_id: str, text: str) -> bool:
+    """True when the chunk holds the expected text and comes from an accepted document.
+
+    Whitespace is ignored, so a phrase broken across PDF lines still matches.
+    """
+    if docs and not doc_id.startswith(tuple(docs)):
+        return False
+    return " ".join(expected.split()) in " ".join(text.split())
+
+
 def load_cases(path: Path) -> list[EvalCase]:
     """Read one JSON object per line. 'question' is required; 'expected' may be null."""
     cases = []
@@ -57,6 +68,7 @@ def load_cases(path: Path) -> list[EvalCase]:
                 question=item["question"],
                 expected=item["expected"],
                 category=item.get("category", ""),
+                docs=tuple(item.get("docs", ())),
             )
         )
     if not cases:
@@ -78,7 +90,7 @@ def run_case(
             (
                 position
                 for position, hit in enumerate(hits, start=1)
-                if case.expected in hit.chunk.text
+                if matches(case.expected, case.docs, hit.chunk.doc_id, hit.chunk.text)
             ),
             None,
         )

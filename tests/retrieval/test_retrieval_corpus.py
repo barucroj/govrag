@@ -4,28 +4,7 @@ The tests skip when Ollama is not running or the company files are missing.
 They check that the current policy wins over the superseded FAQ.
 """
 
-from pathlib import Path
-
-import ollama
-import pytest
-
-from govrag.config import EMBEDDING_MODEL
-from govrag.retrieval.index import build_corpus_index, search
-
-REPO_ROOT = Path(__file__).resolve().parents[2]
-MANIFEST = REPO_ROOT / "data" / "documents.json"
-RAW_DIR = REPO_ROOT / "data" / "raw"
-
-
-@pytest.fixture(scope="module")
-def corpus_index(tmp_path_factory):
-    try:
-        ollama.embed(model=EMBEDDING_MODEL, input="ping")
-    except ConnectionError:
-        pytest.skip("Ollama is not running; start it to run retrieval tests.")
-    if not (RAW_DIR / "company" / "ai-faq.html").exists():
-        pytest.skip("Company documents are not present in data/raw/company/.")
-    return build_corpus_index(MANIFEST, RAW_DIR, tmp_path_factory.mktemp("index"))
+from govrag.retrieval.index import search
 
 
 def _texts(hits):

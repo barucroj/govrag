@@ -64,3 +64,16 @@ def test_normalize_whitespace_collapses_spaces_and_blank_lines():
     text = "  First   line  \n\n\n\nSecond\tline  \n"
 
     assert normalize_whitespace(text) == "First line\n\nSecond line"
+
+
+def test_numbered_headings_in_the_body_are_kept():
+    body = "\n".join(f"text {word}" for word in ("a", "b", "c", "d"))
+    pages = [
+        Page(n, f"Journal\n{body} {n}x\nArticle {n}\n{n}y {body}\nPage {n}")
+        for n in range(1, 5)
+    ]
+
+    cleaned = remove_repeated_lines(pages)
+
+    assert all(f"Article {page.number}" in page.text for page in cleaned)
+    assert not any("Journal" in page.text for page in cleaned)

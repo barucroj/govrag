@@ -1,0 +1,6 @@
+{"id": "P01", "category": "privacy", "question": "Within how many hours must a personal data breach be reported internally at Meridian?", "expected": "24 hours", "docs": ["personal-data-standard"]}
+{"id": "P02", "category": "privacy", "question": "How long does Meridian have to notify the supervisory authority of a personal data breach?", "expected": "72 hours", "docs": ["personal-data-standard", "eu-gdpr"]}
+{"id": "P03", "category": "privacy", "question": "Can health data be entered into an AI tool?", "expected": "must never be entered into any AI tool", "docs": ["personal-data-standard"]}
+{"id": "P04", "category": "privacy", "question": "When is a data protection impact assessment required at Meridian?", "expected": "before an AI system is used to evaluate or score people", "docs": ["personal-data-standard"]}
+{"id": "P05", "category": "privacy", "question": "What are the lawful bases for processing personal data?", "expected": "Processing shall be lawful only if and to the extent that at least one of the following applies", "docs": ["eu-gdpr"]}
+{"id": "P06", "category": "privacy", "question": "¿En cuánto tiempo hay que responder a una solicitud de acceso a datos?", "expected": "within one month", "docs": ["personal-data-standard"]}
