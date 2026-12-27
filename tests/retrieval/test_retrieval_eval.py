@@ -2,7 +2,7 @@
 
 Each run writes evals/<YYYY-MM-DD>/ (index.html, results.json, one Markdown file per
 question) and rebuilds evals/index.html. Running again on the same day replaces that
-day's folder. Requires Ollama and the company documents; the test skips when either is missing.
+day's folder. Requires Ollama and the regulation texts; the test skips when either is missing.
 """
 
 import subprocess

@@ -1,0 +1,6 @@
+tool_id,tool_name,vendor,approved_use,max_data_class,dpa_signed,trains_on_inputs,status,last_review,next_review,notes
+AI-001,MeridianChat Enterprise,Northgate AI Ltd,Drafting and summarizing,Restricted,yes,no,Approved,2026-09-15,2027-09-15,Only tool approved for Customer Data
+AI-002,CodeAssist Team,Brightfield Software,Code completion and review,Confidential,yes,no,Approved,2026-06-20,2027-06-20,Never enter credentials or API keys
+AI-003,DocuSummarize Pro,Parchment Labs,Summarizing internal documents,Internal,no,no,Approved,2026-03-10,2027-03-10,Not for Customer Data
+AI-004,ImageStudio Business,Pixelwright,Marketing images,Public,no,no,Approved,2026-04-02,2027-04-02,Human review before publishing
+AI-005,QuickNotes AI,Quillnote Inc,Meeting notes,Internal,no,unknown,Suspended,2026-01-18,,Suspended: sub-processors not disclosed

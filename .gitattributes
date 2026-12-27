@@ -1,0 +1,4 @@
+# These PDFs contain only ASCII, so git would treat them as text and break them.
+*.pdf  binary
+*.docx binary
+*.npz  binary

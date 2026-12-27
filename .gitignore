@@ -12,9 +12,8 @@ __pycache__/
 # Local models, downloaded sources and generated data
 models/
 data/raw/regulation/
-# Company documents stay local; only the README template is tracked
-data/raw/company/*
-!data/raw/company/README.md
+# Markdown copy of the policy PDF: not in the manifest, so the pipeline never reads it
+data/raw/company/ai-usage-policy.md
 data/processed/
 data/index/
 

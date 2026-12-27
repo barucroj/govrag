@@ -1,12 +1,9 @@
 """Integration checks on the real company corpus.
 
-These tests read files from data/raw/company/. Those files are not tracked in git,
-so the tests skip when they are missing.
+These tests read the fictional documents in data/raw/company/, which are tracked in git.
 """
 
 from pathlib import Path
-
-import pytest
 
 from govrag.ingest.chunk import chunk_document
 from govrag.ingest.manifest import load_manifest
@@ -28,8 +25,6 @@ def _company_manifest():
 def _chunks_for(doc_id):
     meta = _company_manifest()[doc_id]
     path = RAW_DIR / meta.file
-    if not path.exists():
-        pytest.skip(f"Company document not present: {path}")
     return chunk_document(path, meta)
 
 

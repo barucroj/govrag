@@ -1,6 +1,6 @@
 """Retrieval checks on the real company corpus, using the real Ollama embedding model.
 
-The tests skip when Ollama is not running or the company files are missing.
+The tests skip when Ollama is not running or the regulation texts are missing.
 They check that the current policy wins over the superseded FAQ.
 """
 

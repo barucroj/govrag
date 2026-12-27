@@ -10,6 +10,8 @@ GovRAG/
 ├── uv.lock
 ├── .python-version
 ├── .gitignore
+├── .gitattributes             # keeps PDF and Word files byte for byte
+├── .github/workflows/ci.yml    # lint, tests and retrieval evaluation on each push
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   ├── REPO_STRUCTURE.md
@@ -24,6 +26,7 @@ GovRAG/
 │   └── index/                  # vectors (generated, not tracked)
 ├── evals/
 │   ├── *questions.jsonl        # the evaluation questions, one file per group (tracked)
+│   ├── ci_embeddings.npz       # saved vectors for the CI evaluation (tracked)
 │   ├── retrieval_explorer.ipynb # search step by step, with your own questions
 │   ├── phase1_walkthrough.ipynb # the whole Phase 1 path, from a file to a cited answer
 │   ├── index.html              # list of daily runs (generated, not tracked)
@@ -56,7 +59,15 @@ GovRAG/
 
 Each run of `tests/retrieval/test_retrieval_eval.py` writes `evals/<YYYY-MM-DD>/` (HTML page, `results.json` and one Markdown file per question) and rebuilds `evals/index.html`. Running again on the same day replaces that day's folder.
 
-Evaluation runs are not published. Every folder under `evals/` except `questions.jsonl` is ignored by `.gitignore`. Runs stay on the local machine.
+Evaluation runs are not published. Every folder under `evals/` is ignored by `.gitignore`. Runs stay on the local machine, and the README shows the summary.
+
+## Evaluation in CI
+
+GitHub Actions has neither Ollama nor the regulation texts, so `tests/retrieval/test_ci_eval.py` evaluates retrieval on the tracked documents with the vectors saved in `evals/ci_embeddings.npz`. It never skips. When a tracked document, the chunking or a question changes, the pre-commit hook rebuilds the file (Ollama must be running) and stops the commit, so you can add the new file and commit again. To rebuild it by hand:
+
+```bash
+uv run python -m govrag.retrieval.saved_embeddings
+```
 
 ## Ignored by git
 

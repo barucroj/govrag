@@ -1,13 +1,12 @@
-# Company documents (not committed)
+# Company documents (fictional)
 
-This folder holds the documents of **Meridian Logistics**, a fictional company created for GovRAG. The files are not in the remote repository. Only this README is tracked, as a template of what must be here.
+**Meridian Logistics does not exist.** These documents were written for GovRAG, to have a realistic company policy to search and evaluate. The company, its tools, vendors, addresses and rules are invented, and any resemblance to a real organization is a coincidence. The "Internal use only" labels are part of the fiction. Nothing here is legal or compliance advice.
 
-Place these seven files in this folder before running the Phase 1 pipeline. The file names must match exactly.
+The file names must match `data/documents.json`.
 
 | File | Format | Contents | Why it is in the corpus |
 |---|---|---|---|
-| `ai-usage-policy.md` | Markdown | Main generative AI usage policy. Numbered clauses (1.1, 1.2...), owner, version, effective date | Clean baseline source with clause-level citations |
-| `ai-usage-policy.pdf` | PDF | The same policy as a PDF, with page headers and footers | Tests PDF extraction and removal of repeated headers and footers |
+| `ai-usage-policy.pdf` | PDF | Main generative AI usage policy. Numbered clauses (1.1, 1.2...), with page headers and footers | Clause-level citations, PDF extraction and removal of repeated headers and footers |
 | `incident-response-procedure.docx` | Word | AI incident procedure with severity levels and timelines | Tests DOCX extraction, tables and deadlines |
 | `vendor-review-standard.pdf` | PDF | How AI vendors are scored and what evidence they provide | Second PDF with a different layout |
 | `approved-ai-tools-register.csv` | CSV | One row per tool, see the columns below | Structured data: answers such as "is tool X approved for customer data?" |

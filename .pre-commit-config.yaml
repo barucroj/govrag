@@ -13,3 +13,11 @@ repos:
         entry: uv run ruff format --check
         language: system
         types: [python]
+      # Needs Ollama only when a text changed. If it rewrites the file, the commit
+      # stops: add evals/ci_embeddings.npz and commit again.
+      - id: ci-embeddings
+        name: update the embeddings used in CI
+        entry: uv run python -m govrag.retrieval.saved_embeddings --if-changed
+        language: system
+        pass_filenames: false
+        files: ^(data/raw/(company|reference)/|data/documents\.json|evals/.*questions\.jsonl|src/govrag/ingest/|src/govrag/config\.py)
