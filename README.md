@@ -19,11 +19,14 @@ Enterprises want LLM apps they can **trust and audit**, not just demos. GovRAG s
 
 ## What it does
 
-- 🔎 **RAG over real documents**: AI regulation texts plus a fictional company AI policy
+- 🔎 **RAG over real documents**: AI regulation texts plus the policies of a fictional company
 - 📌 **Answers with citations**: every claim points to its source passage
 - 🧩 **3 MCP servers**: Knowledge (retrieval), Policy (guardrails), and Audit (logging), deployable on AWS Lambda
 - ✅ **Evals**: repeatable tests for answer quality and groundedness
 - 🚧 **Governance layer**: input/output checks, audit logs, refusal when evidence is missing
+
+> [!NOTE]
+> **Meridian Logistics is a fictional company.** Its policies, tools, vendors and contacts in [`data/raw/company/`](data/raw/company/) were written for this project. The regulation texts (EU AI Act, GDPR, NIST AI RMF, OWASP) are real. GovRAG is a portfolio project, not legal advice.
 
 ## Architecture
 
@@ -63,7 +66,16 @@ ollama pull qwen3.5:4b
 ollama pull embeddinggemma-2
 ```
 
-Place the source documents listed in [`data/documents.json`](data/documents.json) under `data/raw/` (most are not in the repository), then build the index and ask:
+The fictional company documents are in the repository. The regulation texts are not: download these four into `data/raw/regulation/` with exactly these names (links checked on 2026-12-27):
+
+| Save as | Source |
+|---|---|
+| `eu-ai-act-2024-1689.pdf` | [EU AI Act](https://op.europa.eu/o/opportal-service/download-handler?identifier=dc8116a1-3fe6-11ef-865a-01aa75ed71a1&format=pdf&language=en&productionSystem=cellar&part=) |
+| `eu-gdpr-2016-679.pdf` | [GDPR](https://op.europa.eu/o/opportal-service/download-handler?identifier=3e485e15-11bd-11e6-ba9a-01aa75ed71a1&format=pdf&language=en&productionSystem=cellar&part=) |
+| `nist-ai-100-1-ai-rmf.pdf` | [NIST AI RMF 1.0](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf) |
+| `owasp-top10-llm-2025.pdf` | [OWASP Top 10 for LLM Applications 2025](https://owasp.org/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-v2025.pdf) |
+
+Then build the index and ask:
 
 ```bash
 uv run python -m govrag.retrieval.index
@@ -73,6 +85,25 @@ uv run govrag "How long are AI chat logs kept?"
 The answer comes with its source document, page and clause, or GovRAG says that it cannot answer. To explore the search step by step, open `evals/retrieval_explorer.ipynb`.
 
 Tests: `uv run pytest`. Full answer evaluation with the local model (about three minutes): `uv run pytest -m slow`.
+
+## Evaluation
+
+Baseline from 2026-12-27, end of Phase 1. Full corpus (1,973 chunks), `embeddinggemma-2` and `qwen3.5:4b`, run locally.
+
+| Question group | Expected passage in top 3 | In top 5 | Answers citing the right source |
+|---|---|---|---|
+| Company policy | 25 / 26 | 25 / 26 | 24 / 26 |
+| Regulation | 11 / 11 | 11 / 11 | 11 / 11 |
+| Privacy | 5 / 6 | 6 / 6 | 6 / 6 |
+| **Total** | **41 / 43** | **42 / 43** | **41 / 43** |
+
+GovRAG also refused all 10 questions that the corpus cannot answer.
+
+**Known failures.** "¿Quién aprueba una excepción a la política de IA?" gets a wrong answer that cites the EU AI Act, although the English version works. "Must incidents be reported within 48 hours?" is refused, although the policy says 24 hours.
+
+**Limits.** The question set is small and was written by the project. "Right source" checks the cited passage, not every statement in the answer. Results can change slightly between runs.
+
+**On every push**, GitHub Actions runs the tests and a retrieval evaluation on the tracked documents, with saved embeddings and no model. That smaller corpus is easier, so it catches regressions but does not replace the table above, which is measured by hand.
 
 ## Roadmap
 
